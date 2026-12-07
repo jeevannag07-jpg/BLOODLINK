@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import List
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -47,6 +47,18 @@ class Settings(BaseSettings):
         if not value or len(value.strip()) < 32:
             raise ValueError("SECRET_KEY must be at least 32 characters long")
         return value
+
+    @model_validator(mode="after")
+    def validate_production_database(self) -> "Settings":
+        """Prevent silent fallback to local SQLite when running in production."""
+        if (
+            self.ENVIRONMENT.strip().lower() == "production"
+            and self.DATABASE_URL.startswith("sqlite")
+        ):
+            raise ValueError(
+                "DATABASE_URL must be set to a non-SQLite database in production"
+            )
+        return self
 
     @property
     def cors_origins_list(self) -> List[str]:
