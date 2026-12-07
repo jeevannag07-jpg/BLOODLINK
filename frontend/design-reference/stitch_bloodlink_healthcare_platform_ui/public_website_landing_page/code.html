@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOODLINK — Every Drop Matters.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C62828',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#991B1B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#410003',
+        'background': '#F8F8F6',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-container-low': '#FAFAF8',
+        'on-surface-container-low': '#171717',
+        'surface-container': '#F2F0F0',
+        'on-surface-container': '#171717',
+        'secondary-text': '#737373',
+        'secondary-text-on-bg': '#595959',
+        'outline': '#E5E5E5',
+        'outline-strong': '#C7C6C6',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    dialog::backdrop { background-color: rgba(23, 23, 23, 0.45); }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Public Navigation -->
+  <header class="bg-surface border-b border-outline sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="#" class="flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-sm bg-primary shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">BLOODLINK</span>
+        </a>
+        <nav aria-label="Public site navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#blood-discovery" class="font-body text-body-md text-on-surface hover:text-primary transition-colors duration-state-change">Find Blood</a>
+          <a href="#for-donors" class="font-body text-body-md text-secondary-text hover:text-on-surface transition-colors duration-state-change">Become a Donor</a>
+          <a href="#for-hospitals" class="font-body text-body-md text-secondary-text hover:text-on-surface transition-colors duration-state-change">For Hospitals</a>
+          <a href="#trust-safety" class="font-body text-body-md text-secondary-text hover:text-on-surface transition-colors duration-state-change">About</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline whitespace-nowrap">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">DEMO DATA</span>
+        </span>
+        <a href="#" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-gutter-sm bg-surface text-on-surface rounded-sm border border-outline-strong hover:bg-surface-container-low font-label text-label-md whitespace-nowrap">
+          Login
+        </a>
+        <button type="button" onclick="openModal(&#39;modal-public-nav&#39;)" aria-label="Open menu" class="md:hidden inline-flex items-center justify-center w-9 h-9 bg-surface text-on-surface rounded-sm border border-outline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col">
+
+    <!-- HERO SECTION -->
+    <section class="bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Every Drop Matters.</span>
+            <span class="text-outline-strong" aria-hidden="true">•</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">Healthcare Infrastructure</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            When Every Second Matters, Availability Matters.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-secondary-text max-w-prose text-pretty">
+            BLOODLINK connects patients with verified hospital blood-bank inventory and coordinates voluntary donor outreach across India—replacing unverified directories with time-stamped clinical accountability.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#blood-discovery" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary hover:bg-primary-dark font-label text-label-lg whitespace-nowrap">
+              <span>Find Blood</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#for-donors" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface text-on-surface rounded-sm border border-outline-strong hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap">
+              <span>Become a Donor</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Editorial Infrastructure Summary Box (No fabricated stats) -->
+        <div class="lg:col-span-5 bg-surface-container-low border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">Platform Architecture</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text-on-bg uppercase">Three-Party Model</span>
+          </div>
+          <ul class="divide-y divide-outline">
+            <li class="py-gutter-sm flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">local_hospital</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Verified Hospital Blood Banks</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text-on-bg">Manage batch-level stock, expiry dates, and direct patient request approvals.</span>
+              </div>
+            </li>
+            <li class="py-gutter-sm flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">search</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Patients &amp; Caregivers</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text-on-bg">Discover reported stock by blood group and PIN code, then track request status.</span>
+              </div>
+            </li>
+            <li class="py-gutter-sm flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">volunteer_activism</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Voluntary Blood Donors</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text-on-bg">Set outreach availability without exposing personal contact until you respond.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOOD DISCOVERY SEARCH SECTION -->
+    <section id="blood-discovery" aria-labelledby="discovery-heading" class="max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 id="discovery-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Search Hospital Blood Inventory</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text-on-bg">
+            Displayed inventory is hospital-reported and time-stamped. Actual unit allocation and cross-matching require direct confirmation by blood-bank staff.
+          </p>
+        </div>
+        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline whitespace-nowrap">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">DEMO DATA PREVIEW</span>
+        </span>
+      </div>
+
+      <!-- Functional Search Bar -->
+      <div class="bg-surface border border-outline rounded p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg">
+        <form onsubmit="handleLandingSearch(event)" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Blood group</span>
+            <select id="pub-group" class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-headline text-title-md border border-outline-strong rounded-sm">
+              <option>O-</option><option>O+</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </label>
+          <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Blood component</span>
+            <select id="pub-comp" class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm">
+              <option>Packed Red Blood Cells (PRBC)</option>
+              <option>Single Donor Platelets (SDP)</option>
+              <option>Fresh Frozen Plasma (FFP)</option>
+              <option>Whole Blood</option>
+            </select>
+          </label>
+          <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">City or PIN code</span>
+            <input id="pub-loc" type="text" value="Bengaluru • 560001" placeholder="e.g. Mumbai or 400001" class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm">
+          </label>
+          <div class="md:col-span-2">
+            <button type="submit" class="w-full px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary hover:bg-primary-dark font-label text-label-lg whitespace-nowrap">
+              Search Stock
+            </button>
+          </div>
+        </form>
+
+        <!-- Sample Demonstration Ledger Preview -->
+        <div class="border border-outline rounded-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-secondary-text-on-bg whitespace-nowrap"><span class="font-label text-label-md uppercase">Hospital (DEMO DATA)</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-secondary-text-on-bg whitespace-nowrap"><span class="font-label text-label-md uppercase">Location</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-secondary-text-on-bg whitespace-nowrap"><span class="font-label text-label-md uppercase">Reported Stock</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-secondary-text-on-bg whitespace-nowrap"><span class="font-label text-label-md uppercase">Last Timestamp</span></th>
+              </tr>
+            </thead>
+            <tbody id="pub-preview-body" class="divide-y divide-outline">
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-headline text-title-md text-on-surface">St. Martha&#39;s Blood Bank</td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-secondary-text">Bengaluru • 560001</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-primary tabular-nums">O- PRBC • 4 units</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums">02 Dec, 14:15 IST</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-headline text-title-md text-on-surface">Victoria Hospital Blood Centre</td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-secondary-text">Bengaluru • 560002</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums">O- PRBC • 9 units</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums">02 Dec, 13:50 IST</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW BLOODLINK WORKS -->
+    <section aria-labelledby="how-heading" class="bg-surface border-y border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+        <h2 id="how-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">How BLOODLINK Works</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-outline rounded divide-y sm:divide-y-0 sm:divide-x divide-outline">
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-primary">STEP 1</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Search verified availability</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Filter licensed hospital blood banks by blood group, component, and PIN code.</p>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-primary">STEP 2</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Submit a blood request</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Send a structured request with patient contact and required-by urgency.</p>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-primary">STEP 3</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Hospital reviews &amp; confirms</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Authorized blood-bank staff verify physical stock and cross-matching directly.</p>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-primary">STEP 4</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Track request status</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Follow clear timestamps from Pending and Under Review to Confirmed or Fulfilled.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR DONORS & FOR HOSPITALS -->
+    <section class="max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+      <!-- For Donors -->
+      <div id="for-donors" class="bg-surface border border-outline rounded p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">For Voluntary Donors</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Coordinate outreach without exposing your phone number</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">
+            Register your blood group, city, and availability preference. Hospitals send anonymized outreach requests—your contact details are shared only if you choose to express interest. Medical eligibility is always assessed by qualified blood-bank personnel.
+          </p>
+        </div>
+        <div>
+          <a href="#" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap">
+            Register as a Donor
+          </a>
+        </div>
+      </div>
+
+      <!-- For Hospitals -->
+      <div id="for-hospitals" class="bg-surface border border-outline rounded p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">For Hospitals &amp; Blood Banks</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Operational inventory, expiry tracking, and request control</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">
+            Manage available, reserved, and expired units across components in a structured ledger. Process incoming patient requests with privacy-masked contact controls and audit trails. Staff access requires institutional verification.
+          </p>
+        </div>
+        <div>
+          <a href="#" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-primary text-on-primary border border-primary rounded-sm hover:bg-primary-dark font-label text-label-lg whitespace-nowrap">
+            Hospital Staff Login
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST & SAFETY -->
+    <section id="trust-safety" aria-labelledby="trust-heading" class="bg-surface border-t border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">Clinical Governance</span>
+          <h2 id="trust-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Trust &amp; Safety Standards</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs border-t-2 border-primary pt-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Hospital Verification</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Blood-bank staff accounts cannot be self-registered and require facility license verification.</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-t-2 border-outline-strong pt-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Inventory Timestamps</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Every reported stock count displays its last-updated IST timestamp and facility source.</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-t-2 border-outline-strong pt-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Patient Privacy</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Patient identities are never exposed in donor outreach, and staff views mask phone numbers by default.</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-t-2 border-outline-strong pt-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Medical Authority</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">BLOODLINK never automates transfusion compatibility or donor eligibility; clinical decisions remain with medical staff.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-surface-container-low border-t border-outline">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2 h-2 rounded-sm bg-primary shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">BLOODLINK</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text-on-bg uppercase">Every Drop Matters.</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text-on-bg">DEMO DATA: Demonstration platform interface. Not connected to live hospital blood-bank inventory.</p>
+      </div>
+
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-md">
+        <a href="#trust-safety" class="font-body text-body-sm text-secondary-text-on-bg hover:text-on-surface">About</a>
+        <a href="#" class="font-body text-body-sm text-secondary-text-on-bg hover:text-on-surface">Contact</a>
+        <a href="#" class="font-body text-body-sm text-secondary-text-on-bg hover:text-on-surface">Privacy Policy</a>
+        <a href="#" class="font-body text-body-sm text-secondary-text-on-bg hover:text-on-surface">Terms</a>
+        <a href="#" class="font-label text-label-md text-on-surface hover:text-primary">Login</a>
+        <a href="#" class="font-label text-label-md text-primary hover:text-primary-dark">Hospital Staff Access</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- MOBILE MENU DRAWER -->
+  <dialog id="modal-public-nav" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="pub-nav-title" class="m-0 min-h-[1024px] w-72 bg-surface text-on-surface border-r border-outline p-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline">
+      <span id="pub-nav-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">BLOODLINK</span>
+      <button type="button" onclick="closeModal(&#39;modal-public-nav&#39;)" aria-label="Close menu" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-secondary-text hover:bg-surface-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="p-gutter-md flex flex-col gap-gutter-xs">
+      <a href="#blood-discovery" onclick="closeModal(&#39;modal-public-nav&#39;)" class="px-gutter-md py-gutter-sm rounded-sm text-on-surface font-label text-label-lg">Find Blood</a>
+      <a href="#for-donors" onclick="closeModal(&#39;modal-public-nav&#39;)" class="px-gutter-md py-gutter-sm rounded-sm text-on-surface font-body text-body-md">Become a Donor</a>
+      <a href="#for-hospitals" onclick="closeModal(&#39;modal-public-nav&#39;)" class="px-gutter-md py-gutter-sm rounded-sm text-on-surface font-body text-body-md">For Hospitals</a>
+      <a href="#trust-safety" onclick="closeModal(&#39;modal-public-nav&#39;)" class="px-gutter-md py-gutter-sm rounded-sm text-on-surface font-body text-body-md">About</a>
+      <a href="#" onclick="closeModal(&#39;modal-public-nav&#39;)" class="px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg mt-gutter-sm text-center">Login</a>
+    </nav>
+  </dialog>
+
+  <script>
+    function openModal(id) {
+      const d = document.getElementById(id);
+      if (d && typeof d.showModal === 'function') d.showModal();
+    }
+    function closeModal(id) {
+      const d = document.getElementById(id);
+      if (d && d.open) d.close();
+    }
+    function handleLandingSearch(e) {
+      e.preventDefault();
+      const g = document.getElementById('pub-group').value;
+      const c = document.getElementById('pub-comp').value.includes('PRBC') ? 'PRBC' : 'Units';
+      const rows = document.querySelectorAll('#pub-preview-body tr td:nth-child(3)');
+      if (rows[0]) rows[0].textContent = g + ' ' + c + ' • 4 units';
+      if (rows[1]) rows[1].textContent = g + ' ' + c + ' • 9 units';
+    }
+  </script>
+
+
+</body></html>

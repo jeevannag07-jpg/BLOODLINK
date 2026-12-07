@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Confirmation &amp; Tracking — BLOODLINK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C62828',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#991B1B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#410003',
+        'background': '#F8F8F6',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-container-low': '#FAFAF8',
+        'on-surface-container-low': '#171717',
+        'surface-container': '#F2F0F0',
+        'on-surface-container': '#171717',
+        'secondary-text': '#737373',
+        'secondary-text-on-bg': '#595959',
+        'outline': '#E5E5E5',
+        'outline-strong': '#C7C6C6',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Task Flow Header -->
+  <header class="bg-surface border-b border-outline sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-xs text-secondary-text hover:text-on-surface font-label text-label-md whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Find Blood</span>
+        </a>
+        <span class="text-outline-strong" aria-hidden="true">|</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-sm bg-primary shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">BLOODLINK</span>
+        </div>
+      </div>
+
+      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline whitespace-nowrap">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">DEMO DATA</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Confirmation Banner -->
+    <section class="bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-start justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+        <div class="flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-md text-success mt-0.5" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Blood Request Submitted</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Your request has been logged with the hospital blood bank for manual review.</p>
+          </div>
+        </div>
+        <div class="flex flex-col items-start sm:items-end gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">Demo Reference</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface bg-surface-container-low px-gutter-sm py-1 border border-outline rounded-sm tabular-nums">REQ-DEMO-8852</span>
+        </div>
+      </div>
+
+      <!-- Structured Request Summary Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">Selected Hospital</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">St. Martha&#39;s Blood Bank</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">Bengaluru • 560001</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase whitespace-nowrap">Group &amp; Component</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-primary">O- • PRBC</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Packed Red Blood Cells</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">Requested Units</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">2 units</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">Submitted On</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">02 Dec 2026, 14:32 IST</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">Current Status</span>
+          <span id="active-status-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline w-fit whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">PENDING HOSPITAL REVIEW</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Mandatory Disclaimers -->
+      <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-start gap-gutter-sm px-gutter-md py-gutter-sm bg-surface-container-low border border-outline rounded-sm">
+        <span aria-hidden="true" class="material-symbols-outlined text-title-md text-secondary-text mt-0.5">info</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text-on-bg">
+          <strong class="text-on-surface">Important:</strong> Submission does not guarantee stock availability or transfusion. Authorized hospital blood-bank staff must confirm stock availability and complete cross-matching directly before units are issued.
+        </p>
+      </div>
+    </section>
+
+    <!-- Request Tracking & Chronological Status Timeline -->
+    <section class="bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+        <div>
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Request Status &amp; Timeline</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Inspect how status updates appear as hospital staff process the request (DEMO DATA).</p>
+        </div>
+
+        <!-- Interactive Status Previewer for all 5 lifecycle states -->
+        <div class="inline-flex flex-wrap items-center bg-surface-container-low border border-outline rounded-sm p-1 gap-1" role="group" aria-label="Preview request status">
+          <button type="button" onclick="setStatus(&#39;Pending&#39;)" id="tab-Pending" class="px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm whitespace-nowrap">Pending</button>
+          <button type="button" onclick="setStatus(&#39;Under Review&#39;)" id="tab-Under Review" class="px-gutter-sm py-1 rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm whitespace-nowrap">Under Review</button>
+          <button type="button" onclick="setStatus(&#39;Confirmed&#39;)" id="tab-Confirmed" class="px-gutter-sm py-1 rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm whitespace-nowrap">Confirmed</button>
+          <button type="button" onclick="setStatus(&#39;Fulfilled&#39;)" id="tab-Fulfilled" class="px-gutter-sm py-1 rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm whitespace-nowrap">Fulfilled</button>
+          <button type="button" onclick="setStatus(&#39;Rejected&#39;)" id="tab-Rejected" class="px-gutter-sm py-1 rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm whitespace-nowrap">Rejected</button>
+        </div>
+      </div>
+
+      <!-- Chronological Timeline -->
+      <ol id="timeline-list" class="flex flex-col divide-y divide-outline border border-outline rounded-sm">
+        <!-- Populated by script -->
+      </ol>
+    </section>
+
+  </main>
+
+  <script>
+    const TIMELINES = {
+      'Pending': {
+        badgeClass: 'bg-warning-container text-on-warning-container',
+        dotClass: 'bg-warning',
+        label: 'PENDING HOSPITAL REVIEW',
+        events: [
+          {
+            step: 'Pending',
+            time: '02 Dec 2026, 14:32 IST',
+            actor: 'Patient Submission',
+            note: 'Request REQ-DEMO-8852 logged for 2 units of O- PRBC at St. Martha\'s Blood Bank. Awaiting blood-bank officer review.',
+            state: 'active'
+          }
+        ]
+      },
+      'Under Review': {
+        badgeClass: 'bg-warning-container text-on-warning-container',
+        dotClass: 'bg-warning',
+        label: 'UNDER REVIEW',
+        events: [
+          {
+            step: 'Under Review',
+            time: '02 Dec 2026, 14:40 IST',
+            actor: 'Dr. Kavita Rao • Medical Officer',
+            note: 'Verifying physical stock for batch #BLR-4092 (O- PRBC) and awaiting patient sample for cross-matching.',
+            state: 'active'
+          },
+          {
+            step: 'Pending',
+            time: '02 Dec 2026, 14:32 IST',
+            actor: 'Patient Submission',
+            note: 'Request REQ-DEMO-8852 logged.',
+            state: 'done'
+          }
+        ]
+      },
+      'Confirmed': {
+        badgeClass: 'bg-success-container text-on-success-container',
+        dotClass: 'bg-success',
+        label: 'CONFIRMED',
+        events: [
+          {
+            step: 'Confirmed',
+            time: '02 Dec 2026, 14:55 IST',
+            actor: 'St. Martha\'s Blood Bank Staff',
+            note: '2 units of O- PRBC reserved under REQ-DEMO-8852. Please present original hospital requisition slip at Counter 2.',
+            state: 'active'
+          },
+          {
+            step: 'Under Review',
+            time: '02 Dec 2026, 14:40 IST',
+            actor: 'Dr. Kavita Rao • Medical Officer',
+            note: 'Batch #BLR-4092 verified.',
+            state: 'done'
+          },
+          {
+            step: 'Pending',
+            time: '02 Dec 2026, 14:32 IST',
+            actor: 'Patient Submission',
+            note: 'Request REQ-DEMO-8852 logged.',
+            state: 'done'
+          }
+        ]
+      },
+      'Fulfilled': {
+        badgeClass: 'bg-success-container text-on-success-container',
+        dotClass: 'bg-success',
+        label: 'FULFILLED',
+        events: [
+          {
+            step: 'Fulfilled',
+            time: '02 Dec 2026, 15:20 IST',
+            actor: 'Tech. Arun Nair • Blood Bank',
+            note: '2 units of O- PRBC issued after cross-match verification. Ledger updated.',
+            state: 'active'
+          },
+          {
+            step: 'Confirmed',
+            time: '02 Dec 2026, 14:55 IST',
+            actor: 'St. Martha\'s Blood Bank Staff',
+            note: '2 units reserved for collection.',
+            state: 'done'
+          },
+          {
+            step: 'Under Review',
+            time: '02 Dec 2026, 14:40 IST',
+            actor: 'Dr. Kavita Rao • Medical Officer',
+            note: 'Batch #BLR-4092 verified.',
+            state: 'done'
+          },
+          {
+            step: 'Pending',
+            time: '02 Dec 2026, 14:32 IST',
+            actor: 'Patient Submission',
+            note: 'Request REQ-DEMO-8852 logged.',
+            state: 'done'
+          }
+        ]
+      },
+      'Rejected': {
+        badgeClass: 'bg-error-container text-on-error-container',
+        dotClass: 'bg-error',
+        label: 'REJECTED',
+        events: [
+          {
+            step: 'Rejected',
+            time: '02 Dec 2026, 14:48 IST',
+            actor: 'Dr. Kavita Rao • Medical Officer',
+            note: 'Requested O- PRBC units were allocated to an active trauma emergency. Please check Victoria Hospital Blood Centre (3.1 km).',
+            state: 'error'
+          },
+          {
+            step: 'Under Review',
+            time: '02 Dec 2026, 14:40 IST',
+            actor: 'Dr. Kavita Rao • Medical Officer',
+            note: 'Checking remaining O- PRBC units.',
+            state: 'done'
+          },
+          {
+            step: 'Pending',
+            time: '02 Dec 2026, 14:32 IST',
+            actor: 'Patient Submission',
+            note: 'Request REQ-DEMO-8852 logged.',
+            state: 'done'
+          }
+        ]
+      }
+    };
+
+    function setStatus(status) {
+      const data = TIMELINES[status];
+      const badge = document.getElementById('active-status-badge');
+      badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm border border-outline w-fit whitespace-nowrap ' + data.badgeClass;
+      badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full shrink-0 ' + data.dotClass + '" aria-hidden="true"></span><span class="font-label text-label-sm">' + data.label + '</span>';
+
+      ['Pending', 'Under Review', 'Confirmed', 'Fulfilled', 'Rejected'].forEach(s => {
+        const btn = document.getElementById('tab-' + s);
+        if (s === status) {
+          btn.className = 'px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm whitespace-nowrap';
+        } else {
+          btn.className = 'px-gutter-sm py-1 rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm whitespace-nowrap';
+        }
+      });
+
+      const list = document.getElementById('timeline-list');
+      list.innerHTML = data.events.map(ev => {
+        const dotColor = ev.state === 'error' ? 'bg-error' : (ev.state === 'active' ? 'bg-primary' : 'bg-success');
+        return '<li class="p-gutter-md flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-sm bg-surface">' +
+          '<div class="flex items-start gap-gutter-md">' +
+            '<span class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ' + dotColor + '" aria-hidden="true"></span>' +
+            '<div class="flex flex-col gap-gutter-xs">' +
+              '<div class="flex flex-wrap items-center gap-gutter-sm">' +
+                '<span class="font-headline text-title-md text-on-surface">' + ev.step + '</span>' +
+                '<span class="font-body text-body-sm text-secondary-text">• ' + ev.actor + '</span>' +
+              '</div>' +
+              '<p class="font-body text-body-md text-on-surface">' + ev.note + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<span class="font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">' + ev.time + '</span>' +
+        '</li>';
+      }).join('');
+    }
+
+    setStatus('Pending');
+  </script>
+
+
+</body></html>

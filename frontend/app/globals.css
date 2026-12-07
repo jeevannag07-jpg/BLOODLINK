@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+:root {
+  /* Stitch Canonical Color Tokens */
+  --color-primary: #c62828;
+  --color-on-primary: #ffffff;
+  --color-primary-dark: #991b1b;
+  --color-on-primary-dark: #ffffff;
+  --color-primary-container: #ffedea;
+  --color-on-primary-container: #410003;
+
+  --color-background: #f8f8f6;
+  --color-on-background: #171717;
+  --color-surface: #ffffff;
+  --color-on-surface: #171717;
+  --color-surface-container-low: #fafaf8;
+  --color-on-surface-container-low: #171717;
+  --color-surface-container: #f2f0f0;
+  --color-on-surface-container: #171717;
+
+  --color-secondary-text: #737373;
+  --color-secondary-text-on-bg: #595959;
+  --color-outline: #e5e5e5;
+  --color-outline-strong: #c7c6c6;
+
+  --color-success: #166534;
+  --color-on-success: #ffffff;
+  --color-success-container: #dcfce7;
+  --color-on-success-container: #14532d;
+
+  --color-warning: #b45309;
+  --color-on-warning: #ffffff;
+  --color-warning-container: #fef3c7;
+  --color-on-warning-container: #78350f;
+
+  --color-error: #991b1b;
+  --color-on-error: #ffffff;
+  --color-error-container: #fee2e2;
+  --color-on-error-container: #7f1d1d;
+
+  /* Backward-compatible aliases for existing Phase 1/2 pages */
+  --color-crimson: #c62828;
+  --color-crimson-hover: #991b1b;
+  --color-crimson-subtle: #ffedea;
+  --color-crimson-border: #e5e5e5;
+
+  --color-canvas: #f8f8f6;
+  --color-surface-muted: #f2f0f0;
+
+  --color-ink: #171717;
+  --color-ink-muted: #595959;
+  --color-ink-subtle: #737373;
+
+  --color-border: #e5e5e5;
+  --color-border-strong: #c7c6c6;
+
+  --color-footer: #171717;
+  --color-footer-muted: #a3a3a3;
+}
+
+@theme inline {
+  /* Stitch Colors */
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-on-primary-dark: var(--color-on-primary-dark);
+  --color-primary-container: var(--color-primary-container);
+  --color-on-primary-container: var(--color-on-primary-container);
+
+  --color-background: var(--color-background);
+  --color-on-background: var(--color-on-background);
+  --color-surface: var(--color-surface);
+  --color-on-surface: var(--color-on-surface);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-on-surface-container-low: var(--color-on-surface-container-low);
+  --color-surface-container: var(--color-surface-container);
+  --color-on-surface-container: var(--color-on-surface-container);
+
+  --color-secondary-text: var(--color-secondary-text);
+  --color-secondary-text-on-bg: var(--color-secondary-text-on-bg);
+  --color-outline: var(--color-outline);
+  --color-outline-strong: var(--color-outline-strong);
+
+  --color-success: var(--color-success);
+  --color-on-success: var(--color-on-success);
+  --color-success-container: var(--color-success-container);
+  --color-on-success-container: var(--color-on-success-container);
+
+  --color-warning: var(--color-warning);
+  --color-on-warning: var(--color-on-warning);
+  --color-warning-container: var(--color-warning-container);
+  --color-on-warning-container: var(--color-on-warning-container);
+
+  --color-error: var(--color-error);
+  --color-on-error: var(--color-on-error);
+  --color-error-container: var(--color-error-container);
+  --color-on-error-container: var(--color-on-error-container);
+
+  /* Existing Aliases */
+  --color-crimson: var(--color-crimson);
+  --color-crimson-hover: var(--color-crimson-hover);
+  --color-crimson-subtle: var(--color-crimson-subtle);
+  --color-crimson-border: var(--color-crimson-border);
+
+  --color-canvas: var(--color-canvas);
+  --color-surface-muted: var(--color-surface-muted);
+
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-subtle: var(--color-ink-subtle);
+
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+
+  --color-footer: var(--color-footer);
+  --color-footer-muted: var(--color-footer-muted);
+
+  /* Typography Families (Offline-safe stacks) */
+  --font-display: "Archivo", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-headline: "Archivo", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-title: "Archivo", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Lato", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-label: "Lato", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Lato", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Stitch Typography Scale */
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 54px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--letter-spacing: -0.1px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.4px;
+  --text-label-md--font-weight: 700;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.5px;
+  --text-label-sm--font-weight: 700;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 500;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0px;
+  --text-mono-sm--font-weight: 500;
+
+  /* Stitch Spacing Scale */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Stitch Corner Radii */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-md: 8px;
+  --radius-full: 9999px;
+
+  /* Stitch Motion */
+  --transition-duration-state-change: 100ms;
+  --transition-duration-surface-enter: 180ms;
+  --transition-duration-surface-exit: 120ms;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-body);
+  text-rendering: optimizeLegibility;
+}
+
+dialog::backdrop {
+  background-color: rgba(23, 23, 23, 0.45);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

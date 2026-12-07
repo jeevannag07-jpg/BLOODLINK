@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Staff Login — BLOODLINK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C62828',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#991B1B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#410003',
+        'background': '#F8F8F6',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-container-low': '#FAFAF8',
+        'on-surface-container-low': '#171717',
+        'surface-container': '#F2F0F0',
+        'on-surface-container': '#171717',
+        'secondary-text': '#737373',
+        'secondary-text-on-bg': '#595959',
+        'outline': '#E5E5E5',
+        'outline-strong': '#C7C6C6',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="bg-surface border-b border-outline">
+    <div class="max-w-5xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2.5 h-2.5 rounded-sm bg-primary shrink-0" aria-hidden="true"></span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">BLOODLINK</span>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline whitespace-nowrap">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">DEMO DATA</span>
+        </span>
+        <a href="#" class="font-label text-label-md text-secondary-text hover:text-on-surface whitespace-nowrap">Patient / Donor Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-gutter-md py-gutter-xl">
+    <div class="w-full max-w-md flex flex-col gap-gutter-md">
+
+      <!-- State Previewer for Verification States -->
+      <div class="inline-flex items-center justify-center bg-surface border border-outline rounded-sm p-1 gap-1 self-center" role="group" aria-label="Hospital verification state selector">
+        <button type="button" onclick="setStaffState(&#39;login&#39;)" id="staff-btn-login" class="px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm whitespace-nowrap">Staff Login</button>
+        <button type="button" onclick="setStaffState(&#39;pending&#39;)" id="staff-btn-pending" class="px-gutter-sm py-1 rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm whitespace-nowrap">Pending Approval</button>
+        <button type="button" onclick="setStaffState(&#39;rejected&#39;)" id="staff-btn-rejected" class="px-gutter-sm py-1 rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm whitespace-nowrap">Rejected</button>
+      </div>
+
+      <!-- STATE 1: LOGIN FORM -->
+      <div id="staff-state-login" class="bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-outline pb-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Authorized Blood-Bank Access</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Hospital Staff Sign In</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Restricted to licensed hospital blood-bank staff. Public registration is disabled.</p>
+        </div>
+
+        <div role="alert" class="px-gutter-md py-gutter-sm bg-surface-container-low border border-outline rounded-sm font-body text-body-sm text-secondary-text-on-bg">
+          Authentication verifies your identity, but privileged inventory access requires prior hospital and administrative verification.
+        </div>
+
+        <form onsubmit="event.preventDefault(); setStaffState(&#39;pending&#39;);" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Facility / SBTC Code</span>
+            <input type="text" value="BLR-SBTC-014" required class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-mono text-mono-md border border-outline-strong rounded-sm focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Official hospital email</span>
+            <input type="email" value="kavita.rao@stmarthas.org.in" required class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</span>
+            <input type="password" value="••••••••••••" required class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <button type="submit" class="w-full px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary hover:bg-primary-dark font-label text-label-lg transition-colors duration-state-change">
+            Verify &amp; Sign In
+          </button>
+        </form>
+      </div>
+
+      <!-- STATE 2: PENDING ADMINISTRATIVE APPROVAL -->
+      <div id="staff-state-pending" class="hidden bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline pb-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Account Verification Pending</h2>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Pending</span>
+          </span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+          Your credentials for <strong>BLR-SBTC-014</strong> were authenticated, but your staff account is awaiting administrative approval from your hospital&#39;s Blood Bank Medical Officer.
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">
+          Inventory editing and patient request approvals remain locked until verification is completed.
+        </p>
+        <button type="button" onclick="setStaffState(&#39;login&#39;)" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-label text-label-lg hover:bg-surface-container-low">
+          Return to Staff Login
+        </button>
+      </div>
+
+      <!-- STATE 3: REJECTED VERIFICATION -->
+      <div id="staff-state-rejected" class="hidden bg-surface border border-error rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline pb-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-error">Verification Rejected</h2>
+          <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-error-container text-on-error-container border border-outline whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-error shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Rejected</span>
+          </span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+          Your hospital staff access request was declined because the facility license or staff authorization could not be confirmed.
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">
+          Contact your hospital blood-bank administrator or BLOODLINK institutional onboarding to re-verify your facility.
+        </p>
+        <button type="button" onclick="setStaffState(&#39;login&#39;)" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-label text-label-lg hover:bg-surface-container-low">
+          Return to Staff Login
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function setStaffState(state) {
+      ['login', 'pending', 'rejected'].forEach(s => {
+        document.getElementById('staff-state-' + s).classList.toggle('hidden', s !== state);
+        const btn = document.getElementById('staff-btn-' + s);
+        btn.className = s === state
+          ? 'px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm whitespace-nowrap'
+          : 'px-gutter-sm py-1 rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm whitespace-nowrap';
+      });
+    }
+  </script>
+
+
+</body></html>

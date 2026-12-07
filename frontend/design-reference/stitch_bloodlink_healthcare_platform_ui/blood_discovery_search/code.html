@@ -1,0 +1,640 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Discovery &amp; Search — BLOODLINK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C62828',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#991B1B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#410003',
+        'background': '#F8F8F6',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-container-low': '#FAFAF8',
+        'on-surface-container-low': '#171717',
+        'surface-container': '#F2F0F0',
+        'on-surface-container': '#171717',
+        'secondary-text': '#737373',
+        'secondary-text-on-bg': '#595959',
+        'outline': '#E5E5E5',
+        'outline-strong': '#C7C6C6',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    dialog::backdrop {
+      background-color: rgba(23, 23, 23, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation Shell -->
+  <header class="bg-surface border-b border-outline sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="#" class="flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-sm bg-primary shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">BLOODLINK</span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#" class="font-label text-label-lg text-primary border-b-2 border-primary py-5">Find Blood</a>
+          <a href="#" class="font-body text-body-md text-secondary-text hover:text-on-surface py-5">My Requests</a>
+          <a href="#" class="font-body text-body-md text-secondary-text hover:text-on-surface py-5">Become a Donor</a>
+          <a href="#" class="font-body text-body-md text-secondary-text hover:text-on-surface py-5">For Hospitals</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline whitespace-nowrap">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">DEMO DATA</span>
+        </span>
+        <button type="button" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-gutter-sm bg-surface text-on-surface rounded-sm border border-outline-strong hover:bg-surface-container-low font-label text-label-md whitespace-nowrap">
+          Patient Login
+        </button>
+        <button type="button" onclick="openModal(&#39;modal-mobile-menu&#39;)" aria-label="Open menu" class="md:hidden inline-flex items-center justify-center w-9 h-9 bg-surface text-on-surface rounded-sm border border-outline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Page Title + Clinical Demo Disclaimer -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Search Verified Hospital Blood Stock</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text-on-bg">Discover reported blood-bank inventory across licensed Indian hospitals. Availability is subject to direct confirmation by hospital staff.</p>
+        </div>
+        <!-- State Preview Switcher for Testing Empty / Loading / No Results -->
+        <div class="inline-flex items-center bg-surface border border-outline rounded-sm p-1 gap-1" role="group" aria-label="View state selector">
+          <button type="button" onclick="setViewState(&#39;results&#39;)" id="state-btn-results" class="px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm whitespace-nowrap">Results</button>
+          <button type="button" onclick="setViewState(&#39;loading&#39;)" id="state-btn-loading" class="px-gutter-sm py-1 rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm whitespace-nowrap">Loading</button>
+          <button type="button" onclick="setViewState(&#39;empty&#39;)" id="state-btn-empty" class="px-gutter-sm py-1 rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm whitespace-nowrap">Empty</button>
+          <button type="button" onclick="setViewState(&#39;no-results&#39;)" id="state-btn-no-results" class="px-gutter-sm py-1 rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm whitespace-nowrap">No Results</button>
+        </div>
+      </div>
+
+      <!-- DEMO DATA Clinical Notice -->
+      <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-start gap-gutter-sm px-gutter-md py-gutter-sm bg-surface border border-outline rounded-sm">
+        <span aria-hidden="true" class="material-symbols-outlined text-title-md text-secondary-text mt-0.5">info</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">
+          <strong class="text-on-surface">DEMO DATA:</strong> Hospital names, distances, and unit counts below are sample demonstration records—not live clinical availability. Actual stock and cross-matching require direct confirmation from authorized blood-bank personnel.
+        </p>
+      </div>
+    </section>
+
+    <!-- Prominent Search Interface -->
+    <section aria-label="Blood inventory search" class="bg-surface border border-outline rounded p-gutter-md lg:p-gutter-lg">
+      <form onsubmit="handleSearch(event)" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+        <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Blood Group</span>
+          <select id="search-group" class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-headline text-title-md border border-outline-strong rounded-sm focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="ALL">All Groups</option>
+            <option value="O-" selected>O-</option>
+            <option value="O+">O+</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </label>
+
+        <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">City or PIN Code</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-title-md text-secondary-text absolute left-3 pointer-events-none">location_on</span>
+            <input id="search-location" type="text" value="Bengaluru • 560001" placeholder="Enter city or 6-digit PIN code" class="w-full pl-10 pr-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm placeholder:text-secondary-text focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </label>
+
+        <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Blood Component</span>
+          <select id="search-component" class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="ALL">All Components</option>
+            <option value="PRBC" selected>Packed Red Blood Cells (PRBC)</option>
+            <option value="SDP">Single Donor Platelets (SDP)</option>
+            <option value="FFP">Fresh Frozen Plasma (FFP)</option>
+            <option value="WB">Whole Blood</option>
+          </select>
+        </label>
+
+        <div class="md:col-span-2">
+          <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary hover:bg-primary-dark transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Search</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Secondary Filters & Sorting -->
+      <div class="mt-gutter-md pt-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">Filters:</span>
+          <select id="filter-distance" onchange="applyFilters()" aria-label="Filter by distance" class="px-gutter-sm py-1 bg-surface-container-low text-on-surface font-body text-body-sm border border-outline rounded-sm">
+            <option value="25">Within 25 km</option>
+            <option value="10">Within 10 km</option>
+            <option value="5">Within 5 km</option>
+          </select>
+          <select id="filter-availability" onchange="applyFilters()" aria-label="Filter by availability" class="px-gutter-sm py-1 bg-surface-container-low text-on-surface font-body text-body-sm border border-outline rounded-sm">
+            <option value="ALL">All Statuses</option>
+            <option value="Available">Available Only</option>
+            <option value="Low Stock">Low Stock</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">Sort by:</span>
+          <select id="sort-by" onchange="applyFilters()" aria-label="Sort results" class="px-gutter-sm py-1 bg-surface-container-low text-on-surface font-body text-body-sm border border-outline rounded-sm">
+            <option value="distance">Distance (Nearest)</option>
+            <option value="updated">Latest Inventory Update</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN RESULTS + DETAIL WORKSPACE -->
+    <section id="view-results" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Structured Results Table (Desktop) / Compact List (Mobile) -->
+      <div class="xl:col-span-8 bg-surface border border-outline rounded overflow-hidden">
+        <div class="px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline flex items-center justify-between gap-gutter-md">
+          <span id="results-count" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">4 verified facilities found (DEMO DATA)</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text-on-bg tabular-nums">Bengaluru • 560001</span>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline">
+              <tr>
+                <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md uppercase">Hospital</span></th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md uppercase">Location</span></th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md uppercase">Group / Comp</span></th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg text-right whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md uppercase">Units</span></th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md uppercase">Updated</span></th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md uppercase">Status</span></th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg text-right whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md uppercase">Action</span></th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody" class="divide-y divide-outline">
+              <!-- Populated by script -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Structured List -->
+        <div id="results-mobile-list" class="md:hidden divide-y divide-outline">
+          <!-- Populated by script -->
+        </div>
+      </div>
+
+      <!-- Detailed Hospital Inventory Panel -->
+      <aside id="hospital-detail-panel" aria-label="Selected hospital inventory details" class="xl:col-span-4 bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm border-b border-outline pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-success uppercase">SBTC Verified Blood Bank</span>
+            </div>
+            <h2 id="detail-name" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">St. Martha&#39;s Blood Bank</h2>
+            <p id="detail-address" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Sampangi Rama Nagar, Bengaluru • 560001</p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 bg-warning-container text-on-warning-container border border-outline rounded-sm whitespace-nowrap">DEMO</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md bg-surface-container-low border border-outline rounded-sm p-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text-on-bg uppercase">Selected Match</span>
+            <span id="detail-match" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary font-mono tabular-nums">O- • 4 units</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text-on-bg uppercase">Last Updated</span>
+            <span id="detail-updated" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">02 Dec, 14:15 IST</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">Reported Component Breakdown (DEMO)</h3>
+          <div id="detail-components" class="divide-y divide-outline border border-outline rounded-sm">
+            <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Packed Red Blood Cells (PRBC)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">4 units</span>
+            </div>
+            <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Fresh Frozen Plasma (FFP)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">6 units</span>
+            </div>
+            <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Single Donor Platelets (SDP)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tabular-nums">0 units</span>
+            </div>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text border-t border-outline pt-gutter-md">
+          Submission initiates a request with the hospital blood bank. Final unit allocation requires staff confirmation and cross-matching.
+        </p>
+
+        <button type="button" onclick="openRequestModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary hover:bg-primary-dark transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Request Blood</span>
+        </button>
+      </aside>
+    </section>
+
+    <!-- LOADING STATE -->
+    <section id="view-loading" class="hidden bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md" aria-live="polite">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Querying verified hospital blood banks...</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">Bengaluru • 560001</span>
+      </div>
+      <div class="flex flex-col gap-gutter-sm animate-pulse">
+        <div class="h-12 bg-surface-container rounded-sm"></div>
+        <div class="h-12 bg-surface-container rounded-sm"></div>
+        <div class="h-12 bg-surface-container rounded-sm"></div>
+      </div>
+    </section>
+
+    <!-- EMPTY STATE -->
+    <section id="view-empty" class="hidden bg-surface border border-outline rounded p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+      <span class="material-symbols-outlined text-headline-lg text-secondary-text" aria-hidden="true">bloodtype</span>
+      <div class="flex flex-col gap-gutter-xs max-w-md">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Enter search criteria to check hospital stock</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Select a blood group and enter an Indian city or 6-digit PIN code above to discover licensed blood banks.</p>
+      </div>
+    </section>
+
+    <!-- NO RESULTS STATE -->
+    <section id="view-no-results" class="hidden bg-surface border border-outline rounded p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+      <span class="material-symbols-outlined text-headline-lg text-secondary-text" aria-hidden="true">search_off</span>
+      <div class="flex flex-col gap-gutter-xs max-w-md">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">No matching hospital stock found</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">No demo facilities matched your current distance or availability filters. Try expanding your search radius or resetting filters.</p>
+      </div>
+      <button type="button" onclick="resetFilters()" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-label text-label-lg hover:bg-surface-container-low">Reset Filters</button>
+    </section>
+
+  </main>
+
+  <!-- MODAL: REQUEST BLOOD -->
+  <dialog id="modal-request-blood" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="req-modal-title" class="m-auto w-full max-w-lg bg-surface text-on-surface border border-outline-strong rounded p-0 shadow-md">
+    <header class="flex items-start justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-outline">
+      <div>
+        <h2 id="req-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Submit Blood Request</h2>
+        <p id="req-modal-hospital" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">St. Martha&#39;s Blood Bank • Bengaluru (DEMO DATA)</p>
+      </div>
+      <button type="button" onclick="closeModal(&#39;modal-request-blood&#39;)" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-secondary-text hover:bg-surface-container hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form onsubmit="submitBloodRequest(event)" class="px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Blood Group</span>
+          <input id="req-group" type="text" readonly value="O-" class="px-gutter-md py-gutter-sm bg-surface-container-low text-primary border border-outline rounded-sm font-headline text-title-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Units Needed</span>
+          <input type="number" min="1" max="6" value="2" required class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-mono text-mono-md">
+        </label>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Patient Full Name</span>
+        <input type="text" required placeholder="e.g. Rohan Kulkarni" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Admitting Hospital / Ward</span>
+        <input type="text" required placeholder="e.g. Manipal Hospital, Ward 4B" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Attendant Phone (+91)</span>
+        <input type="tel" required placeholder="+91 98450 00000" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-mono text-mono-md">
+      </label>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Demo submission only. Real clinical requests require hospital blood-bank staff confirmation and a valid requisition slip.</p>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline">
+        <button type="button" onclick="closeModal(&#39;modal-request-blood&#39;)" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-label text-label-lg hover:bg-surface-container">Cancel</button>
+        <button type="submit" class="px-gutter-md py-gutter-sm bg-primary text-on-primary border border-primary rounded-sm font-label text-label-lg hover:bg-primary-dark">Confirm Request</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- MOBILE MENU DRAWER -->
+  <dialog id="modal-mobile-menu" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-menu-title" class="m-0 min-h-[1024px] w-72 bg-surface text-on-surface border-r border-outline p-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline">
+      <span id="mobile-menu-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">BLOODLINK</span>
+      <button type="button" onclick="closeModal(&#39;modal-mobile-menu&#39;)" aria-label="Close menu" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-secondary-text hover:bg-surface-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="p-gutter-md flex flex-col gap-gutter-xs">
+      <a href="#" onclick="closeModal(&#39;modal-mobile-menu&#39;)" class="px-gutter-md py-gutter-sm rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg">Find Blood</a>
+      <a href="#" onclick="closeModal(&#39;modal-mobile-menu&#39;)" class="px-gutter-md py-gutter-sm rounded-sm text-on-surface font-body text-body-md">My Requests</a>
+      <a href="#" onclick="closeModal(&#39;modal-mobile-menu&#39;)" class="px-gutter-md py-gutter-sm rounded-sm text-on-surface font-body text-body-md">Become a Donor</a>
+      <a href="#" onclick="closeModal(&#39;modal-mobile-menu&#39;)" class="px-gutter-md py-gutter-sm rounded-sm text-on-surface font-body text-body-md">For Hospitals</a>
+    </nav>
+  </dialog>
+
+  <script>
+    const HOSPITALS = [
+      {
+        id: 'st-marthas',
+        name: "St. Martha's Blood Bank",
+        area: 'Sampangi Rama Nagar, Bengaluru',
+        pin: '560001',
+        distance: 2.4,
+        group: 'O-',
+        component: 'PRBC',
+        units: 4,
+        status: 'Low Stock',
+        updated: '02 Dec, 14:15 IST',
+        updatedOrder: 1,
+        breakdown: [
+          { label: 'Packed Red Blood Cells (PRBC)', units: 4 },
+          { label: 'Fresh Frozen Plasma (FFP)', units: 6 },
+          { label: 'Single Donor Platelets (SDP)', units: 0 }
+        ]
+      },
+      {
+        id: 'victoria',
+        name: 'Victoria Hospital Blood Centre',
+        area: 'KR Market, Bengaluru',
+        pin: '560002',
+        distance: 3.1,
+        group: 'O-',
+        component: 'PRBC',
+        units: 9,
+        status: 'Available',
+        updated: '02 Dec, 13:50 IST',
+        updatedOrder: 2,
+        breakdown: [
+          { label: 'Packed Red Blood Cells (PRBC)', units: 9 },
+          { label: 'Fresh Frozen Plasma (FFP)', units: 12 },
+          { label: 'Single Donor Platelets (SDP)', units: 3 }
+        ]
+      },
+      {
+        id: 'manipal',
+        name: 'Manipal Hospital Blood Bank',
+        area: 'Old Airport Road, Bengaluru',
+        pin: '560017',
+        distance: 7.8,
+        group: 'O-',
+        component: 'PRBC',
+        units: 11,
+        status: 'Available',
+        updated: '02 Dec, 14:20 IST',
+        updatedOrder: 0,
+        breakdown: [
+          { label: 'Packed Red Blood Cells (PRBC)', units: 11 },
+          { label: 'Fresh Frozen Plasma (FFP)', units: 14 },
+          { label: 'Single Donor Platelets (SDP)', units: 4 }
+        ]
+      },
+      {
+        id: 'nimhans',
+        name: 'NIMHANS Blood Bank',
+        area: 'Hosur Road, Bengaluru',
+        pin: '560029',
+        distance: 5.6,
+        group: 'O-',
+        component: 'PRBC',
+        units: 3,
+        status: 'Low Stock',
+        updated: '02 Dec, 12:10 IST',
+        updatedOrder: 3,
+        breakdown: [
+          { label: 'Packed Red Blood Cells (PRBC)', units: 3 },
+          { label: 'Fresh Frozen Plasma (FFP)', units: 5 },
+          { label: 'Single Donor Platelets (SDP)', units: 2 }
+        ]
+      }
+    ];
+
+    let selectedId = 'st-marthas';
+
+    function statusBadge(status) {
+      if (status === 'Available') {
+        return '<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-success-container text-on-success-container border border-outline whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-success shrink-0" aria-hidden="true"></span><span class="font-label text-label-sm">Available</span></span>';
+      }
+      return '<span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-warning shrink-0" aria-hidden="true"></span><span class="font-label text-label-sm">Low Stock</span></span>';
+    }
+
+    function renderResults() {
+      const maxDist = parseFloat(document.getElementById('filter-distance').value);
+      const availFilter = document.getElementById('filter-availability').value;
+      const sortBy = document.getElementById('sort-by').value;
+
+      let list = HOSPITALS.filter(h => h.distance <= maxDist && (availFilter === 'ALL' || h.status === availFilter));
+      if (sortBy === 'distance') {
+        list.sort((a, b) => a.distance - b.distance);
+      } else {
+        list.sort((a, b) => a.updatedOrder - b.updatedOrder);
+      }
+
+      if (list.length === 0) {
+        setViewState('no-results');
+        return;
+      }
+
+      document.getElementById('results-count').textContent = list.length + ' verified facilities found (DEMO DATA)';
+      const tbody = document.getElementById('results-tbody');
+      const mobileList = document.getElementById('results-mobile-list');
+      tbody.innerHTML = '';
+      mobileList.innerHTML = '';
+
+      list.forEach(h => {
+        const isSelected = h.id === selectedId;
+        const tr = document.createElement('tr');
+        tr.className = (isSelected ? 'bg-primary-container/40 ' : '') + 'hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change';
+        tr.onclick = () => selectHospital(h.id);
+        tr.innerHTML =
+          '<td class="px-gutter-sm py-gutter-md"><div class="flex flex-col"><span class="font-headline text-title-md text-on-surface">' + h.name + '</span><span class="inline-flex items-center gap-1 font-label text-label-sm text-success"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>SBTC Verified</span></div></td>' +
+          '<td class="px-gutter-sm py-gutter-md"><div class="flex flex-col"><span class="font-body text-body-sm text-on-surface">' + h.area + '</span><span class="font-mono text-mono-sm text-secondary-text tabular-nums">' + h.distance + ' km • ' + h.pin + '</span></div></td>' +
+          '<td class="px-gutter-sm py-gutter-md whitespace-nowrap"><span class="font-headline text-title-md text-primary">' + h.group + '</span> <span class="font-body text-body-sm text-secondary-text">' + h.component + '</span></td>' +
+          '<td class="px-gutter-sm py-gutter-md font-mono text-mono-md text-on-surface tabular-nums text-right whitespace-nowrap">' + h.units + ' units</td>' +
+          '<td class="px-gutter-sm py-gutter-md font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">' + h.updated + '</td>' +
+          '<td class="px-gutter-sm py-gutter-md whitespace-nowrap">' + statusBadge(h.status) + '</td>' +
+          '<td class="px-gutter-sm py-gutter-md text-right whitespace-nowrap"><button type="button" onclick="event.stopPropagation(); selectHospital(\'' + h.id + '\'); openRequestModal();" class="font-label text-label-md text-primary hover:text-primary-dark whitespace-nowrap">Request</button></td>';
+        tbody.appendChild(tr);
+
+        const card = document.createElement('div');
+        card.className = (isSelected ? 'bg-primary-container/30 ' : '') + 'p-gutter-md flex flex-col gap-gutter-sm';
+        card.onclick = () => selectHospital(h.id);
+        card.innerHTML =
+          '<div class="flex items-start justify-between gap-gutter-sm"><div><p class="font-headline text-title-md text-on-surface">' + h.name + '</p><p class="font-body text-body-sm text-secondary-text">' + h.area + ' • ' + h.distance + ' km</p></div>' + statusBadge(h.status) + '</div>' +
+          '<div class="flex items-center justify-between pt-gutter-xs"><span class="font-mono text-mono-md text-primary tabular-nums">' + h.group + ' ' + h.component + ' • ' + h.units + ' units</span><button type="button" onclick="event.stopPropagation(); selectHospital(\'' + h.id + '\'); openRequestModal();" class="px-gutter-sm py-1 bg-primary text-on-primary rounded-sm font-label text-label-md">Request Blood</button></div>';
+        mobileList.appendChild(card);
+      });
+    }
+
+    function selectHospital(id) {
+      selectedId = id;
+      const h = HOSPITALS.find(item => item.id === id) || HOSPITALS[0];
+      document.getElementById('detail-name').textContent = h.name;
+      document.getElementById('detail-address').textContent = h.area + ' • ' + h.pin;
+      document.getElementById('detail-match').textContent = h.group + ' • ' + h.units + ' units';
+      document.getElementById('detail-updated').textContent = h.updated;
+      const compEl = document.getElementById('detail-components');
+      compEl.innerHTML = h.breakdown.map(b =>
+        '<div class="px-gutter-md py-gutter-sm flex items-center justify-between"><span class="font-body text-body-sm text-on-surface">' + b.label + '</span><span class="font-mono text-mono-sm text-on-surface tabular-nums">' + b.units + ' units</span></div>'
+      ).join('');
+      renderResults();
+    }
+
+    function setViewState(state) {
+      ['results', 'loading', 'empty', 'no-results'].forEach(s => {
+        document.getElementById('view-' + s).classList.toggle('hidden', s !== state);
+        const btn = document.getElementById('state-btn-' + s);
+        if (s === state) {
+          btn.className = 'px-gutter-sm py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm whitespace-nowrap';
+        } else {
+          btn.className = 'px-gutter-sm py-1 rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm whitespace-nowrap';
+        }
+      });
+    }
+
+    function applyFilters() {
+      setViewState('results');
+      renderResults();
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-distance').value = '25';
+      document.getElementById('filter-availability').value = 'ALL';
+      setViewState('results');
+      renderResults();
+    }
+
+    function handleSearch(e) {
+      e.preventDefault();
+      setViewState('loading');
+      setTimeout(() => {
+        setViewState('results');
+        renderResults();
+      }, 300);
+    }
+
+    function openModal(id) {
+      const d = document.getElementById(id);
+      if (d && typeof d.showModal === 'function') d.showModal();
+    }
+
+    function closeModal(id) {
+      const d = document.getElementById(id);
+      if (d && d.open) d.close();
+    }
+
+    function openRequestModal() {
+      const h = HOSPITALS.find(item => item.id === selectedId) || HOSPITALS[0];
+      document.getElementById('req-modal-hospital').textContent = h.name + ' • ' + h.pin + ' (DEMO DATA)';
+      document.getElementById('req-group').value = h.group;
+      openModal('modal-request-blood');
+    }
+
+    function submitBloodRequest(e) {
+      e.preventDefault();
+      closeModal('modal-request-blood');
+    }
+
+    renderResults();
+  </script>
+
+
+</body></html>

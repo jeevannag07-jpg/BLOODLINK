@@ -1,0 +1,923 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Staff Dashboard — BLOODLINK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C62828',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#991B1B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#410003',
+        'background': '#F8F8F6',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-container-low': '#FAFAF8',
+        'on-surface-container-low': '#171717',
+        'surface-container': '#F2F0F0',
+        'on-surface-container': '#171717',
+        'secondary-text': '#737373',
+        'secondary-text-on-bg': '#595959',
+        'outline': '#E5E5E5',
+        'outline-strong': '#C7C6C6',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    dialog::backdrop {
+      background-color: rgba(23, 23, 23, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Operational Sidebar -->
+    <aside id="staff-sidebar" class="hidden lg:flex lg:flex-col lg:w-56 lg:shrink-0 min-h-[1024px] bg-surface border-r border-outline justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="px-gutter-md py-gutter-lg border-b border-outline">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2.5 h-2.5 rounded-sm bg-primary shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">BLOODLINK</span>
+          </div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text mt-gutter-xs uppercase">Every Drop Matters.</p>
+        </div>
+
+        <!-- Facility Identity -->
+        <div class="px-gutter-md py-gutter-md bg-surface-container-low border-b border-outline flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text-on-bg uppercase">Verified Facility</span>
+            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-success-container text-on-success-container border border-outline whitespace-nowrap">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">SBTC</span>
+            </span>
+          </div>
+          <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">St. Martha&#39;s Blood Bank</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text-on-bg tabular-nums">Bengaluru • 560001</p>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Hospital staff navigation" class="px-gutter-sm py-gutter-md flex flex-col gap-gutter-xs">
+          <a href="#overview" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-primary-container text-on-primary-container border border-outline">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+            </span>
+          </a>
+          <a href="#inventory" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Inventory</span>
+            </span>
+          </a>
+          <a href="#requests" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">assignment</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Patient Requests</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-sm bg-primary text-on-primary font-mono tabular-nums">
+              <span id="sidebar-pending-count" data-design-text-token="label-sm" class="text-label-sm">4</span>
+            </span>
+          </a>
+          <button type="button" onclick="openModal(&#39;modal-donation&#39;)" class="w-full text-left flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">volunteer_activism</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Record Donation</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Staff Identity Footer -->
+      <div class="px-gutter-md py-gutter-md border-t border-outline bg-surface-container-low flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text-on-bg uppercase">Authorized Staff</span>
+        <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Dr. Kavita Rao</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text-on-bg">Blood Bank Medical Officer</p>
+      </div>
+    </aside>
+
+    <!-- Main Operational Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Operational Bar -->
+      <header class="bg-surface border-b border-outline px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="openModal(&#39;modal-mobile-nav&#39;)" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 bg-surface text-on-surface rounded-sm border border-outline hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Hospital Blood Bank Operations</h1>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline whitespace-nowrap">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">DEMO DATA</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Last ledger sync: 02 Dec 2026, 14:20 IST • All availability subject to staff release</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openModal(&#39;modal-donation&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-surface text-on-surface rounded-sm border border-outline-strong hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bloodtype</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Record Donation</span>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openModal(&#39;modal-add-stock&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary hover:bg-primary-dark hover:border-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Stock</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-gutter-md lg:px-gutter-lg py-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Clinical Realism & Demo Notice -->
+        <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline rounded-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span aria-hidden="true" class="material-symbols-outlined text-title-md text-secondary-text">info</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">
+              <strong class="text-on-surface">DEMO DATA:</strong> Sample Indian blood-bank ledger for St. Martha&#39;s Blood Bank, Bengaluru. Staff manually confirm cross-matching and release; BLOODLINK does not automate transfusion compatibility decisions.
+            </span>
+          </div>
+        </div>
+
+        <!-- SECTION 1: OVERVIEW METRICS & BLOOD GROUP DISTRIBUTION -->
+        <section id="overview" aria-labelledby="overview-heading" class="flex flex-col gap-gutter-lg">
+          <div class="flex items-baseline justify-between gap-gutter-md">
+            <h2 id="overview-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Operational Overview</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text-on-bg tabular-nums">Facility Code: BLR-SBTC-014</span>
+          </div>
+
+          <!-- 4-Column Operational KPI Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 bg-surface border border-outline rounded divide-y sm:divide-y-0 sm:divide-x divide-outline">
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text uppercase">Available Stock</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface font-mono tabular-nums">142</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Ready for allocation across 8 groups</span>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text uppercase">Reserved Units</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface font-mono tabular-nums">18</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Held for confirmed patient requests</span>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text uppercase">Expiring (72h) / Expired</span>
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-warning font-mono tabular-nums">6</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-error tabular-nums">/ 3 expired</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Quarantined units excluded from stock</span>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text uppercase">Pending Requests</span>
+              <span id="kpi-pending-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary font-mono tabular-nums">4</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Awaiting medical officer review</span>
+            </div>
+          </div>
+
+          <!-- Inventory by Blood Group + Recent Updates -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- 8-Group Matrix -->
+            <div class="xl:col-span-8 bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Inventory by Blood Group (DEMO DATA)</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Available units shown prominently; reserved and expired counts tracked separately.</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">All Components Combined</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+                <!-- A+ -->
+                <div class="border border-outline rounded-sm p-gutter-md bg-surface-container-low flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">A+</span>
+                    <span class="w-2 h-2 rounded-full bg-success" title="Adequate stock"></span>
+                  </div>
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface font-mono tabular-nums">28 <span class="font-body text-body-sm text-secondary-text-on-bg">avail</span></p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text-on-bg tabular-nums">4 res • 1 exp</p>
+                </div>
+
+                <!-- A- -->
+                <div class="border border-outline rounded-sm p-gutter-md bg-surface-container-low flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">A-</span>
+                    <span class="w-2 h-2 rounded-full bg-warning" title="Low stock"></span>
+                  </div>
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface font-mono tabular-nums">6 <span class="font-body text-body-sm text-secondary-text-on-bg">avail</span></p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text-on-bg tabular-nums">1 res • 0 exp</p>
+                </div>
+
+                <!-- B+ -->
+                <div class="border border-outline rounded-sm p-gutter-md bg-surface-container-low flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">B+</span>
+                    <span class="w-2 h-2 rounded-full bg-success" title="Adequate stock"></span>
+                  </div>
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface font-mono tabular-nums">36 <span class="font-body text-body-sm text-secondary-text-on-bg">avail</span></p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text-on-bg tabular-nums">5 res • 1 exp</p>
+                </div>
+
+                <!-- B- -->
+                <div class="border border-outline rounded-sm p-gutter-md bg-surface-container-low flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">B-</span>
+                    <span class="w-2 h-2 rounded-full bg-warning" title="Low stock"></span>
+                  </div>
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface font-mono tabular-nums">5 <span class="font-body text-body-sm text-secondary-text-on-bg">avail</span></p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text-on-bg tabular-nums">0 res • 0 exp</p>
+                </div>
+
+                <!-- O+ -->
+                <div class="border border-outline rounded-sm p-gutter-md bg-surface-container-low flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">O+</span>
+                    <span class="w-2 h-2 rounded-full bg-success" title="Adequate stock"></span>
+                  </div>
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface font-mono tabular-nums">41 <span class="font-body text-body-sm text-secondary-text-on-bg">avail</span></p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text-on-bg tabular-nums">4 res • 1 exp</p>
+                </div>
+
+                <!-- O- -->
+                <div class="border border-error rounded-sm p-gutter-md bg-primary-container flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">O-</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-error uppercase">Critical</span>
+                  </div>
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary font-mono tabular-nums">4 <span class="font-body text-body-sm text-secondary-text-on-bg">avail</span></p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text-on-bg tabular-nums">2 res • 0 exp</p>
+                </div>
+
+                <!-- AB+ -->
+                <div class="border border-outline rounded-sm p-gutter-md bg-surface-container-low flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">AB+</span>
+                    <span class="w-2 h-2 rounded-full bg-success" title="Adequate stock"></span>
+                  </div>
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface font-mono tabular-nums">16 <span class="font-body text-body-sm text-secondary-text-on-bg">avail</span></p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text-on-bg tabular-nums">2 res • 0 exp</p>
+                </div>
+
+                <!-- AB- -->
+                <div class="border border-outline rounded-sm p-gutter-md bg-surface-container-low flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">AB-</span>
+                    <span class="w-2 h-2 rounded-full bg-warning" title="Low stock"></span>
+                  </div>
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface font-mono tabular-nums">6 <span class="font-body text-body-sm text-secondary-text-on-bg">avail</span></p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text-on-bg tabular-nums">0 res • 0 exp</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Updates -->
+            <div class="xl:col-span-4 bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Recent Updates</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">Today</span>
+              </div>
+              <ul class="divide-y divide-outline flex-1">
+                <li class="py-gutter-sm flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">+6 units B+ PRBC added</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tabular-nums">14:15 IST</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Batch #BLR-4108 • Tech. Arun Nair</p>
+                </li>
+                <li class="py-gutter-sm flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">2 units O- PRBC reserved</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tabular-nums">13:40 IST</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Allocated to REQ-8841 • Dr. Kavita Rao</p>
+                </li>
+                <li class="py-gutter-sm flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-error">3 units A+ Platelets expired</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tabular-nums">09:00 IST</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Batch #BLR-3984 • Moved to quarantine</p>
+                </li>
+                <li class="py-gutter-sm flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">+4 units O+ Whole Blood</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tabular-nums">08:25 IST</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Voluntary camp intake • Indiranagar</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: INVENTORY MANAGEMENT -->
+        <section id="inventory" aria-labelledby="inventory-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 id="inventory-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Inventory Management</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text-on-bg">Batch-level blood stock separating available, reserved, and expired units (DEMO DATA).</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <select id="filter-group" onchange="filterInventory()" aria-label="Filter by blood group" class="px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-sm border border-outline-strong rounded-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="ALL">All Blood Groups</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+              <select id="filter-status" onchange="filterInventory()" aria-label="Filter by stock status" class="px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-sm border border-outline-strong rounded-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="ALL">All Statuses</option>
+                <option value="Available">Available</option>
+                <option value="Low Stock">Low Stock</option>
+                <option value="Reserved">Reserved</option>
+                <option value="Expired">Expired</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Inventory Table -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface border border-outline rounded overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline">
+                  <tr>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Batch ID</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Group</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Component</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg text-right whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Avail</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg text-right whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Res</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg text-right whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Exp</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Expiry</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Status</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Updated</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg text-right whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Action</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-tbody" class="divide-y divide-outline">
+                  <tr data-group="O-" data-status="Low Stock" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">#BLR-4092</td>
+                    <td class="px-gutter-sm py-gutter-sm font-headline text-title-md text-primary whitespace-nowrap">O-</td>
+                    <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface">Packed Red Blood Cells (PRBC)</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums text-right">4</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-secondary-text tabular-nums text-right">2</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-secondary-text tabular-nums text-right">0</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-warning tabular-nums whitespace-nowrap">05 Dec 2026</td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap">
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Low Stock</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">02 Dec, 13:40</td>
+                    <td class="px-gutter-sm py-gutter-sm text-right whitespace-nowrap">
+                      <button type="button" onclick="openEditStock(&#39;#BLR-4092&#39;, &#39;O-&#39;, &#39;Packed Red Blood Cells (PRBC)&#39;, 4, 2)" class="font-label text-label-md text-primary hover:text-primary-dark whitespace-nowrap">Edit Stock</button>
+                    </td>
+                  </tr>
+                  <tr data-group="B+" data-status="Available" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">#BLR-4108</td>
+                    <td class="px-gutter-sm py-gutter-sm font-headline text-title-md text-on-surface whitespace-nowrap">B+</td>
+                    <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface">Packed Red Blood Cells (PRBC)</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums text-right">22</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-secondary-text tabular-nums text-right">3</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-secondary-text tabular-nums text-right">0</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">28 Dec 2026</td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-success-container text-on-success-container border border-outline whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Available</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">02 Dec, 14:15</td>
+                    <td class="px-gutter-sm py-gutter-sm text-right whitespace-nowrap">
+                      <button type="button" onclick="openEditStock(&#39;#BLR-4108&#39;, &#39;B+&#39;, &#39;Packed Red Blood Cells (PRBC)&#39;, 22, 3)" class="font-label text-label-md text-primary hover:text-primary-dark whitespace-nowrap">Edit Stock</button>
+                    </td>
+                  </tr>
+                  <tr data-group="O+" data-status="Available" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">#BLR-4077</td>
+                    <td class="px-gutter-sm py-gutter-sm font-headline text-title-md text-on-surface whitespace-nowrap">O+</td>
+                    <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface">Fresh Frozen Plasma (FFP)</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums text-right">19</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-secondary-text tabular-nums text-right">2</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-secondary-text tabular-nums text-right">0</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">14 Aug 2027</td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-success-container text-on-success-container border border-outline whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Available</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">02 Dec, 11:05</td>
+                    <td class="px-gutter-sm py-gutter-sm text-right whitespace-nowrap">
+                      <button type="button" onclick="openEditStock(&#39;#BLR-4077&#39;, &#39;O+&#39;, &#39;Fresh Frozen Plasma (FFP)&#39;, 19, 2)" class="font-label text-label-md text-primary hover:text-primary-dark whitespace-nowrap">Edit Stock</button>
+                    </td>
+                  </tr>
+                  <tr data-group="A+" data-status="Expired" class="hover:bg-surface-container-low transition-colors duration-state-change bg-surface-container-low/60">
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text-on-bg tabular-nums whitespace-nowrap">#BLR-3984</td>
+                    <td class="px-gutter-sm py-gutter-sm font-headline text-title-md text-secondary-text-on-bg whitespace-nowrap">A+</td>
+                    <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-secondary-text-on-bg">Single Donor Platelets (SDP)</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-secondary-text-on-bg tabular-nums text-right">0</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-secondary-text-on-bg tabular-nums text-right">0</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-error tabular-nums text-right">3</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-error tabular-nums whitespace-nowrap">01 Dec 2026</td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap">
+                      <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-error-container text-on-error-container border border-outline whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-error shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Expired</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text-on-bg tabular-nums whitespace-nowrap">02 Dec, 09:00</td>
+                    <td class="px-gutter-sm py-gutter-sm text-right whitespace-nowrap">
+                      <button type="button" onclick="openEditStock(&#39;#BLR-3984&#39;, &#39;A+&#39;, &#39;Single Donor Platelets (SDP)&#39;, 0, 0)" class="font-label text-label-md text-secondary-text-on-bg hover:text-on-surface whitespace-nowrap">View Log</button>
+                    </td>
+                  </tr>
+                  <tr data-group="AB+" data-status="Reserved" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">#BLR-4061</td>
+                    <td class="px-gutter-sm py-gutter-sm font-headline text-title-md text-on-surface whitespace-nowrap">AB+</td>
+                    <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface">Whole Blood</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums text-right">8</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums text-right">2</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-secondary-text tabular-nums text-right">0</td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">21 Dec 2026</td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap">
+                      <span data-component-id="badge-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-container border border-outline whitespace-nowrap">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Reserved</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">01 Dec, 18:10</td>
+                    <td class="px-gutter-sm py-gutter-sm text-right whitespace-nowrap">
+                      <button type="button" onclick="openEditStock(&#39;#BLR-4061&#39;, &#39;AB+&#39;, &#39;Whole Blood&#39;, 8, 2)" class="font-label text-label-md text-primary hover:text-primary-dark whitespace-nowrap">Edit Stock</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: PATIENT REQUEST MANAGEMENT -->
+        <section id="requests" aria-labelledby="requests-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 id="requests-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Patient Request Queue</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text-on-bg">Review incoming requests, unmask patient contact only when processing, and confirm or reject allocation.</p>
+            </div>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline rounded overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline">
+                  <tr>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Request ID</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Group</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg text-right whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Units</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Requested On</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Patient Contact</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Status</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm text-secondary-text-on-bg text-right whitespace-nowrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr id="req-row-8845" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-md font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">REQ-8845</td>
+                    <td class="px-gutter-sm py-gutter-md font-headline text-title-md text-primary whitespace-nowrap">O-</td>
+                    <td class="px-gutter-sm py-gutter-md font-mono text-mono-md text-on-surface tabular-nums text-right whitespace-nowrap">2 units</td>
+                    <td class="px-gutter-sm py-gutter-md font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">02 Dec, 13:55</td>
+                    <td class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span id="contact-8845" data-masked="Rohan Kulkarni • +91 ••••••4821" data-full="Rohan Kulkarni • +91 98450 14821" class="font-body text-body-sm text-on-surface">Rohan Kulkarni • +91 ••••••4821</span>
+                        <button type="button" onclick="toggleContact(&#39;contact-8845&#39;, this)" aria-label="Reveal patient contact" class="text-secondary-text hover:text-on-surface">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                        </button>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span id="status-8845" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Pending</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-md text-right whitespace-nowrap">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" onclick="openRequestDetails(&#39;REQ-8845&#39;, &#39;O-&#39;, &#39;2 units&#39;, &#39;PRBC&#39;, &#39;Rohan Kulkarni&#39;, &#39;Manipal Hospital Ward 4B&#39;)" class="px-gutter-sm py-1 bg-surface text-on-surface border border-outline rounded-sm font-label text-label-md hover:bg-surface-container">Details</button>
+                        <button type="button" onclick="updateRequestStatus(&#39;8845&#39;, &#39;Confirmed&#39;)" class="px-gutter-sm py-1 bg-primary text-on-primary border border-primary rounded-sm font-label text-label-md hover:bg-primary-dark">Approve</button>
+                        <button type="button" onclick="updateRequestStatus(&#39;8845&#39;, &#39;Rejected&#39;)" class="px-gutter-sm py-1 bg-surface text-error border border-error rounded-sm font-label text-label-md hover:bg-error-container">Reject</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr id="req-row-8844" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-md font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">REQ-8844</td>
+                    <td class="px-gutter-sm py-gutter-md font-headline text-title-md text-on-surface whitespace-nowrap">B+</td>
+                    <td class="px-gutter-sm py-gutter-md font-mono text-mono-md text-on-surface tabular-nums text-right whitespace-nowrap">3 units</td>
+                    <td class="px-gutter-sm py-gutter-md font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">02 Dec, 12:30</td>
+                    <td class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span id="contact-8844" data-masked="Ananya Deshmukh • +91 ••••••9104" data-full="Ananya Deshmukh • +91 99002 39104" class="font-body text-body-sm text-on-surface">Ananya Deshmukh • +91 ••••••9104</span>
+                        <button type="button" onclick="toggleContact(&#39;contact-8844&#39;, this)" aria-label="Reveal patient contact" class="text-secondary-text hover:text-on-surface">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                        </button>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span id="status-8844" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Under Review</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-md text-right whitespace-nowrap">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" onclick="openRequestDetails(&#39;REQ-8844&#39;, &#39;B+&#39;, &#39;3 units&#39;, &#39;PRBC&#39;, &#39;Ananya Deshmukh&#39;, &#39;St. Martha Surgical ICU&#39;)" class="px-gutter-sm py-1 bg-surface text-on-surface border border-outline rounded-sm font-label text-label-md hover:bg-surface-container">Details</button>
+                        <button type="button" onclick="updateRequestStatus(&#39;8844&#39;, &#39;Confirmed&#39;)" class="px-gutter-sm py-1 bg-primary text-on-primary border border-primary rounded-sm font-label text-label-md hover:bg-primary-dark">Approve</button>
+                        <button type="button" onclick="updateRequestStatus(&#39;8844&#39;, &#39;Rejected&#39;)" class="px-gutter-sm py-1 bg-surface text-error border border-error rounded-sm font-label text-label-md hover:bg-error-container">Reject</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr id="req-row-8841" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-sm py-gutter-md font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">REQ-8841</td>
+                    <td class="px-gutter-sm py-gutter-md font-headline text-title-md text-primary whitespace-nowrap">O-</td>
+                    <td class="px-gutter-sm py-gutter-md font-mono text-mono-md text-on-surface tabular-nums text-right whitespace-nowrap">2 units</td>
+                    <td class="px-gutter-sm py-gutter-md font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">02 Dec, 10:15</td>
+                    <td class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span id="contact-8841" data-masked="Suresh Menon • +91 ••••••7720" data-full="Suresh Menon • +91 97411 87720" class="font-body text-body-sm text-on-surface">Suresh Menon • +91 ••••••7720</span>
+                        <button type="button" onclick="toggleContact(&#39;contact-8841&#39;, this)" aria-label="Reveal patient contact" class="text-secondary-text hover:text-on-surface">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                        </button>
+                      </div>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-md whitespace-nowrap">
+                      <span id="status-8841" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-success-container text-on-success-container border border-outline whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-md text-right whitespace-nowrap">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" onclick="openRequestDetails(&#39;REQ-8841&#39;, &#39;O-&#39;, &#39;2 units&#39;, &#39;PRBC&#39;, &#39;Suresh Menon&#39;, &#39;Victoria Hospital Trauma Wing&#39;)" class="px-gutter-sm py-1 bg-surface text-on-surface border border-outline rounded-sm font-label text-label-md hover:bg-surface-container">Details</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD STOCK -->
+  <dialog id="modal-add-stock" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="add-stock-title" class="m-auto w-full max-w-lg bg-surface text-on-surface border border-outline-strong rounded p-0 shadow-md">
+    <header class="flex items-start justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-outline">
+      <div>
+        <h2 id="add-stock-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Add Verified Blood Stock</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Enter tested batch details into St. Martha&#39;s Blood Bank ledger.</p>
+      </div>
+      <button type="button" onclick="closeModal(&#39;modal-add-stock&#39;)" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-secondary-text hover:bg-surface-container hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form onsubmit="handleAddStock(event)" class="px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Blood Group</span>
+          <select id="add-group" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-body text-body-md">
+            <option>O-</option><option>O+</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Units</span>
+          <input id="add-units" type="number" min="1" value="4" required class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-mono text-mono-md">
+        </label>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Blood Component</span>
+        <select id="add-component" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-body text-body-md">
+          <option>Packed Red Blood Cells (PRBC)</option>
+          <option>Fresh Frozen Plasma (FFP)</option>
+          <option>Single Donor Platelets (SDP)</option>
+          <option>Whole Blood</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Expiry Date</span>
+        <input id="add-expiry" type="date" value="2026-12-30" required class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-mono text-mono-md">
+      </label>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline mt-gutter-sm">
+        <button type="button" onclick="closeModal(&#39;modal-add-stock&#39;)" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-label text-label-lg hover:bg-surface-container">Cancel</button>
+        <button type="submit" class="px-gutter-md py-gutter-sm bg-primary text-on-primary border border-primary rounded-sm font-label text-label-lg hover:bg-primary-dark">Save Stock Entry</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- MODAL: EDIT STOCK -->
+  <dialog id="modal-edit-stock" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="edit-stock-title" class="m-auto w-full max-w-md bg-surface text-on-surface border border-outline-strong rounded p-0 shadow-md">
+    <header class="flex items-start justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-outline">
+      <div>
+        <h2 id="edit-stock-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Edit Batch Stock</h2>
+        <p id="edit-stock-subtitle" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text"></p>
+      </div>
+      <button type="button" onclick="closeModal(&#39;modal-edit-stock&#39;)" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-secondary-text hover:bg-surface-container hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Available Units</span>
+          <input id="edit-avail" type="number" min="0" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-mono text-mono-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Reserved Units</span>
+          <input id="edit-res" type="number" min="0" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-mono text-mono-md">
+        </label>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline">
+        <button type="button" onclick="closeModal(&#39;modal-edit-stock&#39;)" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-label text-label-lg hover:bg-surface-container">Cancel</button>
+        <button type="button" onclick="closeModal(&#39;modal-edit-stock&#39;)" class="px-gutter-md py-gutter-sm bg-primary text-on-primary border border-primary rounded-sm font-label text-label-lg hover:bg-primary-dark">Update Batch</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- MODAL: RECORD INCOMING DONATION -->
+  <dialog id="modal-donation" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="donation-title" class="m-auto w-full max-w-md bg-surface text-on-surface border border-outline-strong rounded p-0 shadow-md">
+    <header class="flex items-start justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-outline">
+      <div>
+        <h2 id="donation-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Record Incoming Donation</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Eligibility &amp; screening verified by qualified blood-bank personnel.</p>
+      </div>
+      <button type="button" onclick="closeModal(&#39;modal-donation&#39;)" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-secondary-text hover:bg-surface-container hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Donor ID or Full Name</span>
+        <input type="text" placeholder="e.g. BL-DNR-2041 or Vikram Joshi" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-body text-body-md">
+      </label>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Blood Group</span>
+          <select class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-body text-body-md">
+            <option>O+</option><option>O-</option><option>A+</option><option>B+</option><option>AB+</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Volume (mL)</span>
+          <input type="number" value="450" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-mono text-mono-md">
+        </label>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline">
+        <button type="button" onclick="closeModal(&#39;modal-donation&#39;)" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-label text-label-lg hover:bg-surface-container">Cancel</button>
+        <button type="button" onclick="closeModal(&#39;modal-donation&#39;)" class="px-gutter-md py-gutter-sm bg-primary text-on-primary border border-primary rounded-sm font-label text-label-lg hover:bg-primary-dark">Log Donation</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- MODAL: REQUEST DETAILS -->
+  <dialog id="modal-req-details" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="req-details-title" class="m-auto w-full max-w-md bg-surface text-on-surface border border-outline-strong rounded p-0 shadow-md">
+    <header class="flex items-start justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-outline">
+      <div>
+        <h2 id="req-details-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Request Details</h2>
+        <p id="req-details-id" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text"></p>
+      </div>
+      <button type="button" onclick="closeModal(&#39;modal-req-details&#39;)" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-secondary-text hover:bg-surface-container hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div id="req-details-body" class="px-gutter-lg py-gutter-lg flex flex-col gap-gutter-sm font-body text-body-md text-on-surface"></div>
+    <footer class="flex items-center justify-end gap-gutter-sm px-gutter-lg py-gutter-md border-t border-outline bg-surface-container-low">
+      <button type="button" onclick="closeModal(&#39;modal-req-details&#39;)" class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-label text-label-lg hover:bg-surface-container">Close</button>
+    </footer>
+  </dialog>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <dialog id="modal-mobile-nav" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-nav-title" class="m-0 min-h-[1024px] w-72 bg-surface text-on-surface border-r border-outline p-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline">
+      <span id="mobile-nav-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">BLOODLINK</span>
+      <button type="button" onclick="closeModal(&#39;modal-mobile-nav&#39;)" aria-label="Close navigation" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-secondary-text hover:bg-surface-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="p-gutter-md flex flex-col gap-gutter-xs">
+      <a href="#overview" onclick="closeModal(&#39;modal-mobile-nav&#39;)" class="px-gutter-md py-gutter-sm rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg">Overview</a>
+      <a href="#inventory" onclick="closeModal(&#39;modal-mobile-nav&#39;)" class="px-gutter-md py-gutter-sm rounded-sm text-on-surface font-body text-body-md hover:bg-surface-container-low">Inventory</a>
+      <a href="#requests" onclick="closeModal(&#39;modal-mobile-nav&#39;)" class="px-gutter-md py-gutter-sm rounded-sm text-on-surface font-body text-body-md hover:bg-surface-container-low">Patient Requests (4)</a>
+    </nav>
+  </dialog>
+
+  <script>
+    function openModal(id) {
+      const d = document.getElementById(id);
+      if (d && typeof d.showModal === 'function') d.showModal();
+    }
+    function closeModal(id) {
+      const d = document.getElementById(id);
+      if (d && d.open) d.close();
+    }
+    function openEditStock(batch, group, comp, avail, res) {
+      document.getElementById('edit-stock-subtitle').textContent = batch + ' • ' + group + ' • ' + comp;
+      document.getElementById('edit-avail').value = avail;
+      document.getElementById('edit-res').value = res;
+      openModal('modal-edit-stock');
+    }
+    function openRequestDetails(id, group, units, comp, patient, hospital) {
+      document.getElementById('req-details-id').textContent = id + ' • DEMO DATA';
+      document.getElementById('req-details-body').innerHTML =
+        '<p><strong>Patient:</strong> ' + patient + '</p>' +
+        '<p><strong>Requesting Ward:</strong> ' + hospital + '</p>' +
+        '<p><strong>Requested:</strong> ' + units + ' of ' + group + ' (' + comp + ')</p>' +
+        '<p class="text-body-sm text-secondary-text pt-2 border-t border-outline">Cross-match and compatibility must be verified by St. Martha\'s Blood Bank staff prior to release.</p>';
+      openModal('modal-req-details');
+    }
+    function toggleContact(spanId, btn) {
+      const el = document.getElementById(spanId);
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (el.textContent === el.dataset.masked) {
+        el.textContent = el.dataset.full;
+        icon.textContent = 'visibility_off';
+      } else {
+        el.textContent = el.dataset.masked;
+        icon.textContent = 'visibility';
+      }
+    }
+    function updateRequestStatus(reqNum, newStatus) {
+      const badge = document.getElementById('status-' + reqNum);
+      if (!badge) return;
+      if (newStatus === 'Confirmed') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-success-container text-on-success-container border border-outline whitespace-nowrap';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-success shrink-0" aria-hidden="true"></span><span class="font-label text-label-sm">Confirmed</span>';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-error-container text-on-error-container border border-outline whitespace-nowrap';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-error shrink-0" aria-hidden="true"></span><span class="font-label text-label-sm">Rejected</span>';
+      }
+    }
+    function filterInventory() {
+      const g = document.getElementById('filter-group').value;
+      const s = document.getElementById('filter-status').value;
+      document.querySelectorAll('#inventory-tbody tr').forEach(function (row) {
+        const matchG = g === 'ALL' || row.dataset.group === g;
+        const matchS = s === 'ALL' || row.dataset.status === s;
+        row.style.display = (matchG && matchS) ? '' : 'none';
+      });
+    }
+    function handleAddStock(e) {
+      e.preventDefault();
+      const group = document.getElementById('add-group').value;
+      const units = document.getElementById('add-units').value;
+      const comp = document.getElementById('add-component').value;
+      const exp = document.getElementById('add-expiry').value;
+      const tbody = document.getElementById('inventory-tbody');
+      const tr = document.createElement('tr');
+      tr.dataset.group = group;
+      tr.dataset.status = 'Available';
+      tr.className = 'hover:bg-surface-container-low transition-colors duration-state-change';
+      tr.innerHTML =
+        '<td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">#BLR-4112</td>' +
+        '<td class="px-gutter-sm py-gutter-sm font-headline text-title-md text-on-surface whitespace-nowrap">' + group + '</td>' +
+        '<td class="px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface">' + comp + '</td>' +
+        '<td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums text-right">' + units + '</td>' +
+        '<td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-secondary-text tabular-nums text-right">0</td>' +
+        '<td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-secondary-text tabular-nums text-right">0</td>' +
+        '<td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">' + exp + '</td>' +
+        '<td class="px-gutter-sm py-gutter-sm whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-success-container text-on-success-container border border-outline whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-success shrink-0" aria-hidden="true"></span><span class="font-label text-label-sm">Available</span></span></td>' +
+        '<td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums whitespace-nowrap">Just now</td>' +
+        '<td class="px-gutter-sm py-gutter-sm text-right whitespace-nowrap"><button type="button" class="font-label text-label-md text-primary hover:text-primary-dark whitespace-nowrap">Edit Stock</button></td>';
+      tbody.prepend(tr);
+      closeModal('modal-add-stock');
+    }
+  </script>
+
+
+</body></html>

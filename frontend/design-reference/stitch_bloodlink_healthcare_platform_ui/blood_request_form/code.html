@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Request Form — BLOODLINK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C62828',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#991B1B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#410003',
+        'background': '#F8F8F6',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-container-low': '#FAFAF8',
+        'on-surface-container-low': '#171717',
+        'surface-container': '#F2F0F0',
+        'on-surface-container': '#171717',
+        'secondary-text': '#737373',
+        'secondary-text-on-bg': '#595959',
+        'outline': '#E5E5E5',
+        'outline-strong': '#C7C6C6',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Task Flow Header -->
+  <header class="bg-surface border-b border-outline sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-xs text-secondary-text hover:text-on-surface font-label text-label-md whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Find Blood</span>
+        </a>
+        <span class="text-outline-strong" aria-hidden="true">|</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-sm bg-primary shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">BLOODLINK</span>
+        </div>
+      </div>
+
+      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline whitespace-nowrap">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">DEMO DATA</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Page Heading -->
+    <div class="flex flex-wrap items-end justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Submit Blood Request</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text-on-bg">Request units from a verified hospital blood bank. Fields marked with <span class="text-primary font-bold">*</span> are required.</p>
+      </div>
+      <button type="button" onclick="previewValidationErrors()" class="px-gutter-sm py-1.5 bg-surface text-on-surface border border-outline-strong rounded-sm font-label text-label-sm hover:bg-surface-container-low whitespace-nowrap">
+        Preview Validation Errors
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Main Request Form -->
+      <form id="blood-request-form" onsubmit="handleFormSubmit(event)" novalidate class="lg:col-span-8 bg-surface border border-outline rounded divide-y divide-outline">
+
+        <!-- Section 1: Patient & Contact Details -->
+        <section class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">1. Patient &amp; Contact Information</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">Required</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Patient full name <span class="text-primary">*</span></span>
+              <input id="patient-name" type="text" required placeholder="e.g. Rohan Kulkarni" class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm placeholder:text-secondary-text focus:border-primary focus:ring-1 focus:ring-primary">
+              <span id="err-name" role="alert" class="hidden font-body text-body-sm text-error">Enter the patient&#39;s full legal name.</span>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Contact phone number (+91) <span class="text-primary">*</span></span>
+              <input id="patient-phone" type="tel" inputmode="numeric" required placeholder="9845014821" class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-mono text-mono-md border border-outline-strong rounded-sm placeholder:text-secondary-text focus:border-primary focus:ring-1 focus:ring-primary">
+              <span class="font-body text-body-sm text-secondary-text">10-digit Indian mobile number for staff confirmation</span>
+              <span id="err-phone" role="alert" class="hidden font-body text-body-sm text-error">Enter a valid 10-digit mobile number (e.g. 9845014821).</span>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Patient city or PIN code <span class="text-primary">*</span></span>
+              <input id="patient-location" type="text" required value="Bengaluru • 560001" placeholder="e.g. Bengaluru or 560001" class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm placeholder:text-secondary-text focus:border-primary focus:ring-1 focus:ring-primary">
+              <span id="err-location" role="alert" class="hidden font-body text-body-sm text-error">Enter the patient&#39;s current city or 6-digit PIN code.</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 2: Blood Requirement -->
+        <section class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">2. Blood Requirement &amp; Hospital</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">Required</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Blood group <span class="text-primary">*</span></span>
+              <select id="req-group" required class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-headline text-title-md border border-outline-strong rounded-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="O-" selected>O-</option>
+                <option value="O+">O+</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Blood component <span class="text-primary">*</span></span>
+              <select id="req-component" required class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Packed Red Blood Cells (PRBC)" selected>Packed Red Blood Cells (PRBC)</option>
+                <option value="Single Donor Platelets (SDP)">Single Donor Platelets (SDP)</option>
+                <option value="Fresh Frozen Plasma (FFP)">Fresh Frozen Plasma (FFP)</option>
+                <option value="Whole Blood">Whole Blood</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Units requested <span class="text-primary">*</span></span>
+              <input id="req-units" type="number" min="1" max="10" value="2" required class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-mono text-mono-md border border-outline-strong rounded-sm focus:border-primary focus:ring-1 focus:ring-primary">
+              <span id="err-units" role="alert" class="hidden font-body text-body-sm text-error">Request between 1 and 10 units per submission.</span>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Target hospital blood bank <span class="text-primary">*</span></span>
+              <select id="req-hospital" required class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="St. Martha&#39;s Blood Bank, Bengaluru (560001)">St. Martha&#39;s Blood Bank, Bengaluru (560001)</option>
+                <option value="Victoria Hospital Blood Centre, Bengaluru (560002)">Victoria Hospital Blood Centre, Bengaluru (560002)</option>
+                <option value="Manipal Hospital Blood Bank, Bengaluru (560017)">Manipal Hospital Blood Bank, Bengaluru (560017)</option>
+                <option value="NIMHANS Blood Bank, Bengaluru (560029)">NIMHANS Blood Bank, Bengaluru (560029)</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Required-by date <span class="text-primary">*</span></span>
+              <input id="req-date" type="date" value="2026-12-03" required class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-mono text-mono-md border border-outline-strong rounded-sm focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Urgency level <span class="text-primary">*</span></span>
+              <select id="req-urgency" required class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Urgent (Within 24 hours)" selected>Urgent (Within 24 hours)</option>
+                <option value="Emergency (Immediate)">Emergency (Immediate)</option>
+                <option value="Routine / Scheduled">Routine / Scheduled</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 3: Reference & Notes (Optional) -->
+        <section class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">3. Reference &amp; Notes</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">Optional</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Doctor or hospital reference</span>
+              <input type="text" placeholder="e.g. Dr. S. Deshpande • Manipal Ward 4B • Req Slip #441" class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm placeholder:text-secondary-text focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Additional notes for blood bank</span>
+              <textarea rows="3" placeholder="Any logistical or ward coordination notes (do not include sensitive diagnostic history)." class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm placeholder:text-secondary-text focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <!-- Form Footer -->
+        <footer class="px-gutter-lg py-gutter-md bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Demo submission • No real clinical dispatch</span>
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary hover:bg-primary-dark transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit Blood Request</span>
+          </button>
+        </footer>
+      </form>
+
+      <!-- Right Clinical Summary & Safeguards Rail -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+        <div class="bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">Selected Facility (DEMO)</span>
+            <span class="inline-flex items-center gap-1 font-label text-label-sm text-success">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>SBTC
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">St. Martha&#39;s Blood Bank</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Sampangi Rama Nagar, Bengaluru • 560001</p>
+          </div>
+          <div class="bg-surface-container-low border border-outline rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text-on-bg uppercase">Important Safeguards</span>
+            <ul class="list-disc pl-4 flex flex-col gap-gutter-xs font-body text-body-sm text-secondary-text-on-bg">
+              <li>Submitting a request does not guarantee stock availability or transfusion.</li>
+              <li>Hospital blood-bank staff must confirm availability and perform cross-matching directly.</li>
+              <li>BLOODLINK does not make automated transfusion compatibility decisions.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="submit-success-banner" class="hidden bg-success-container border border-outline rounded p-gutter-md flex flex-col gap-gutter-xs" role="status">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-success-container">Validation passed — Demo Request Ready</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-success-container">Proceed to Request Confirmation &amp; Tracking to view reference #REQ-DEMO-8852.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    function clearErrors() {
+      ['err-name', 'err-phone', 'err-location', 'err-units'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      ['patient-name', 'patient-phone', 'patient-location', 'req-units'].forEach(id => {
+        const el = document.getElementById(id);
+        el.removeAttribute('aria-invalid');
+        el.classList.remove('border-error');
+        el.classList.add('border-outline-strong');
+      });
+    }
+
+    function showError(inputId, errId) {
+      const el = document.getElementById(inputId);
+      el.setAttribute('aria-invalid', 'true');
+      el.classList.remove('border-outline-strong');
+      el.classList.add('border-error');
+      document.getElementById(errId).classList.remove('hidden');
+    }
+
+    function previewValidationErrors() {
+      clearErrors();
+      showError('patient-name', 'err-name');
+      showError('patient-phone', 'err-phone');
+      showError('req-units', 'err-units');
+      document.getElementById('submit-success-banner').classList.add('hidden');
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      clearErrors();
+      let valid = true;
+
+      const name = document.getElementById('patient-name').value.trim();
+      const phone = document.getElementById('patient-phone').value.replace(/\D/g, '');
+      const loc = document.getElementById('patient-location').value.trim();
+      const units = parseInt(document.getElementById('req-units').value, 10);
+
+      if (!name) { showError('patient-name', 'err-name'); valid = false; }
+      if (phone.length !== 10) { showError('patient-phone', 'err-phone'); valid = false; }
+      if (!loc) { showError('patient-location', 'err-location'); valid = false; }
+      if (isNaN(units) || units < 1 || units > 10) { showError('req-units', 'err-units'); valid = false; }
+
+      if (valid) {
+        document.getElementById('submit-success-banner').classList.remove('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>

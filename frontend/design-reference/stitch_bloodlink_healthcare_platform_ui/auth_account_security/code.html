@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Security — BLOODLINK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C62828',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#991B1B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#410003',
+        'background': '#F8F8F6',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-container-low': '#FAFAF8',
+        'on-surface-container-low': '#171717',
+        'surface-container': '#F2F0F0',
+        'on-surface-container': '#171717',
+        'secondary-text': '#737373',
+        'secondary-text-on-bg': '#595959',
+        'outline': '#E5E5E5',
+        'outline-strong': '#C7C6C6',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="bg-surface border-b border-outline sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-xs text-secondary-text hover:text-on-surface font-label text-label-md whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Portal</span>
+        </a>
+        <span class="text-outline-strong" aria-hidden="true">|</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-sm bg-primary shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">BLOODLINK</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-outline whitespace-nowrap">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">DEMO DATA</span>
+        </span>
+        <button type="button" onclick="document.getElementById(&#39;signout-banner&#39;).classList.remove(&#39;hidden&#39;)" class="px-gutter-md py-gutter-sm bg-surface text-error border border-error rounded-sm font-label text-label-md hover:bg-error-container whitespace-nowrap">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-xs border-b border-outline pb-gutter-md">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Account Security</h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text-on-bg">Manage your password, review active sessions, and sign out of unrecognized devices.</p>
+    </div>
+
+    <div id="signout-banner" role="status" class="hidden px-gutter-md py-gutter-sm bg-surface border border-outline rounded-sm font-body text-body-sm text-on-surface">
+      Session terminated (Demo). Redirecting to BLOODLINK Login...
+    </div>
+
+    <!-- Password Update -->
+    <section class="bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Update Password</h2>
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;pw-updated&#39;).classList.remove(&#39;hidden&#39;);" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-end">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Current password</span>
+          <input type="password" required class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">New password</span>
+          <input type="password" required minlength="8" class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm font-body text-body-md">
+        </label>
+        <button type="submit" class="px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary hover:bg-primary-dark font-label text-label-lg whitespace-nowrap">
+          Update Password
+        </button>
+      </form>
+      <div id="pw-updated" role="status" class="hidden px-gutter-md py-gutter-sm bg-success-container text-on-success-container border border-outline rounded-sm font-body text-body-sm">
+        Password updated successfully (Demo).
+      </div>
+    </section>
+
+    <!-- Active Sessions -->
+    <section class="bg-surface border border-outline rounded overflow-hidden">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-gutter-md">
+        <div>
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Active Sessions (DEMO DATA)</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Devices currently signed in to your BLOODLINK account.</p>
+        </div>
+        <button type="button" onclick="revokeAll()" class="px-gutter-sm py-1 bg-surface text-error border border-error rounded-sm font-label text-label-md hover:bg-error-container whitespace-nowrap">
+          Sign Out All Devices
+        </button>
+      </div>
+
+      <ul id="sessions-list" class="divide-y divide-outline">
+        <li class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-title-md text-on-surface mt-0.5" aria-hidden="true">laptop_mac</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Chrome on macOS</span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-success-container text-on-success-container border border-outline whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Current</span>
+                </span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">Bengaluru, IN • Active now</span>
+            </div>
+          </div>
+        </li>
+
+        <li id="session-mobile" class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-title-md text-secondary-text mt-0.5" aria-hidden="true">smartphone</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Android Mobile Browser</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">Bengaluru, IN • 02 Dec 2026, 09:15 IST</span>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;session-mobile&#39;).remove()" class="px-gutter-sm py-1 bg-surface text-on-surface border border-outline-strong rounded-sm font-label text-label-md hover:bg-surface-container-low whitespace-nowrap">
+            Revoke
+          </button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    function revokeAll() {
+      const m = document.getElementById('session-mobile');
+      if (m) m.remove();
+      document.getElementById('signout-banner').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>
