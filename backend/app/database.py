@@ -12,16 +12,19 @@ def _is_sqlite(url: str) -> bool:
 
 def build_engine(database_url: str):
     """Build a SQLAlchemy engine configured for SQLite or PostgreSQL."""
+    is_sqlite = _is_sqlite(database_url)
     connect_args = (
         {"check_same_thread": False, "timeout": 15}
-        if _is_sqlite(database_url)
-        else {}
+        if is_sqlite
+        else {"prepare_threshold": None}
     )
-    eng = create_engine(
-        database_url,
-        connect_args=connect_args,
-        pool_pre_ping=True,
-    )
+    engine_kwargs = {
+        "connect_args": connect_args,
+        "pool_pre_ping": True,
+    }
+    if not is_sqlite:
+        engine_kwargs["pool_recycle"] = 300
+    eng = create_engine(database_url, **engine_kwargs)
     if _is_sqlite(database_url):
 
         @event.listens_for(eng, "connect")
