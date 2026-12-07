@@ -1,15 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import {
-  Badge,
-  Button,
-  ButtonLink,
-  PublicFooter,
-  PublicHeader,
-} from "@/components";
+import { PublicFooter, PublicHeader } from "@/components";
 import { SearchIcon } from "@/components/ui/Icons";
 
 const BLOOD_GROUPS = ["O-", "O+", "A+", "A-", "B+", "B-", "AB+", "AB-"] as const;
@@ -21,27 +16,55 @@ const BLOOD_COMPONENTS = [
   { value: "WHOLE_BLOOD", label: "Whole Blood", short: "Whole Blood" },
 ] as const;
 
+const CAPABILITIES = [
+  {
+    title: "FIND DONORS & HOSPITALS",
+    href: "/search",
+    icon: "search",
+  },
+  {
+    title: "TRACK AVAILABILITY",
+    href: "/search",
+    icon: "pulse",
+  },
+  {
+    title: "INTELLIGENT BLOOD RADAR",
+    href: "/radar",
+    icon: "radar",
+  },
+  {
+    title: "TRACEABLE & TRANSPARENT",
+    href: "/#trust-safety",
+    icon: "shield",
+  },
+  {
+    title: "A STRONGER COMMUNITY",
+    href: "/register/donor",
+    icon: "heart",
+  },
+] as const;
+
 const HOW_IT_WORKS_STEPS = [
   {
-    step: "STEP 1",
+    step: "STEP 01",
     title: "Search verified availability",
     description:
       "Filter licensed hospital blood banks by blood group, component, and PIN code.",
   },
   {
-    step: "STEP 2",
+    step: "STEP 02",
     title: "Submit a blood request",
     description:
       "Send a structured request with patient contact and required-by urgency.",
   },
   {
-    step: "STEP 3",
+    step: "STEP 03",
     title: "Hospital reviews & confirms",
     description:
       "Authorized blood-bank staff verify physical stock and cross-matching directly.",
   },
   {
-    step: "STEP 4",
+    step: "STEP 04",
     title: "Track request status",
     description:
       "Follow clear timestamps from Pending and Under Review to Confirmed or Fulfilled.",
@@ -75,6 +98,47 @@ const TRUST_STANDARDS = [
   },
 ] as const;
 
+function CapabilityIcon({ name }: { name: (typeof CAPABILITIES)[number]["icon"] }) {
+  const cls = "w-4 h-4 text-[#C8102E] shrink-0";
+  if (name === "search") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className={cls} aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (name === "pulse") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className={cls} aria-hidden="true">
+        <path d="M3 12h4l2.5-6 4 12 2.5-6H21" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (name === "radar") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className={cls} aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="4.5" />
+        <circle cx="12" cy="12" r="1" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (name === "shield") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className={cls} aria-hidden="true">
+        <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z" strokeLinejoin="round" />
+        <path d="M9.5 12.2l1.8 1.8 3.5-3.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className={cls} aria-hidden="true">
+      <path d="M12 20s-7-4.6-7-9.8A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.2C19 15.4 12 20 12 20z" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export default function HomePage() {
   const router = useRouter();
   const [bloodGroup, setBloodGroup] = useState<string>("O-");
@@ -94,15 +158,16 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-on-background">
+    <div className="min-h-screen flex flex-col bg-[#080808] text-white">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-4 focus:py-2 focus:text-label-md focus:text-on-surface focus:border focus:border-outline-strong"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-[#111111] focus:px-4 focus:py-2 focus:text-label-md focus:text-white focus:border focus:border-[#C8102E]"
       >
         Skip to main content
       </a>
 
       <PublicHeader
+        theme="dark"
         navItems={[
           { label: "Find Blood", href: "/search" },
           { label: "Blood Radar", href: "/radar" },
@@ -115,142 +180,175 @@ export default function HomePage() {
       />
 
       <main id="main-content" className="flex-1 flex flex-col">
-        {/* HERO SECTION */}
-        <section className="bg-surface border-b border-outline">
-          <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-              <div className="flex items-center gap-gutter-sm">
-                <span className="font-label text-label-sm text-primary uppercase">
-                  Every Drop Matters.
-                </span>
-                <span className="text-outline-strong" aria-hidden="true">
-                  •
-                </span>
-                <span className="font-label text-label-sm text-secondary-text uppercase">
-                  Healthcare Infrastructure
-                </span>
+        {/* CINEMATIC HERO SECTION */}
+        <section className="relative overflow-hidden bg-[#080808] border-b border-[#C8102E]/25">
+          {/* Subtle Crimson Ambient Lighting */}
+          <div
+            className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full opacity-25 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(200,16,46,0.45) 0%, rgba(8,8,8,0) 70%)",
+            }}
+            aria-hidden="true"
+          />
+
+          <div className="relative max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg pt-12 pb-8 lg:pt-20 lg:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* LEFT SIDE */}
+            <div className="lg:col-span-6 flex flex-col gap-6 z-10">
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="font-headline text-title-md tracking-[0.18em] uppercase">
+                    <span className="text-white">BLOOD</span>
+                    <span className="text-[#C8102E]">LINK</span>
+                  </span>
+                </div>
+                <p className="font-label text-label-sm tracking-[0.24em] text-neutral-400 uppercase">
+                  CONNECT • DONATE • SAVE LIVES
+                </p>
               </div>
 
-              <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
-                When Every Second Matters, Availability Matters.
+              <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.06] text-white text-balance">
+                Because every
+                <br />
+                drop <span className="text-[#C8102E]">COUNTS.</span>
               </h1>
 
-              <p className="font-body text-body-lg text-secondary-text max-w-prose text-pretty">
-                BLOODLINK connects patients with verified hospital blood-bank
-                inventory and coordinates voluntary donor outreach across
-                India—replacing unverified directories with time-stamped
-                clinical accountability.
+              <p className="font-body text-base sm:text-lg text-neutral-300 max-w-xl leading-relaxed text-pretty">
+                A smarter blood donation and management platform for a healthier
+                tomorrow.
               </p>
 
-              <div className="flex flex-wrap items-center gap-gutter-md">
-                <ButtonLink href="/search" variant="primary" size="lg">
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Link
+                  href="/search"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-[#C8102E] hover:bg-[#a60d25] text-white font-label text-label-lg tracking-wide transition-colors border border-[#C8102E]"
+                >
                   <span>Find Blood</span>
                   <span aria-hidden="true">-&gt;</span>
-                </ButtonLink>
-                <ButtonLink href="/register/donor" variant="secondary" size="lg">
+                </Link>
+                <Link
+                  href="/register/donor"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-sm bg-[#111111] hover:bg-[#1a1a1a] text-white font-label text-label-lg tracking-wide border border-[#C8102E]/45 hover:border-[#C8102E] transition-colors"
+                >
                   Become a Donor
-                </ButtonLink>
+                </Link>
               </div>
             </div>
 
-            {/* Platform Architecture Box */}
-            <div className="lg:col-span-5 bg-surface-container-low border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
-              <div className="flex items-center justify-between border-b border-outline pb-gutter-sm">
-                <span className="font-label text-label-md text-on-surface uppercase">
-                  Platform Architecture
-                </span>
-                <span className="font-label text-label-sm text-secondary-text-on-bg uppercase">
-                  Three-Party Model
-                </span>
+            {/* RIGHT SIDE — CINEMATIC HERO VISUAL */}
+            <div className="lg:col-span-6 relative">
+              <div className="relative mx-auto max-w-xl aspect-[4/3] sm:aspect-[16/11] rounded-sm overflow-hidden border border-[#C8102E]/25 bg-[#080808]">
+                <Image
+                  src="/hero-bloodlink.jpg"
+                  alt="Extended human hand with a luminous crimson blood drop above the palm and a softly lit transfusion bag in the background"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+                {/* Edge Vignette Blending into #080808 */}
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, #080808 0%, rgba(8,8,8,0.18) 22%, rgba(8,8,8,0) 55%, rgba(8,8,8,0.45) 100%), linear-gradient(180deg, rgba(8,8,8,0.2) 0%, rgba(8,8,8,0) 30%, rgba(8,8,8,0.75) 100%)",
+                  }}
+                  aria-hidden="true"
+                />
               </div>
+            </div>
+          </div>
 
-              <ul className="divide-y divide-outline">
-                <li className="py-gutter-sm flex items-start gap-gutter-sm">
-                  <span
-                    className="w-2 h-2 rounded-sm bg-primary mt-2 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <div className="flex flex-col">
-                    <span className="font-label text-label-md text-on-surface">
-                      Verified Hospital Blood Banks
-                    </span>
-                    <span className="font-body text-body-sm text-secondary-text-on-bg">
-                      Manage batch-level stock, expiry dates, and direct patient
-                      request approvals.
-                    </span>
-                  </div>
-                </li>
-                <li className="py-gutter-sm flex items-start gap-gutter-sm">
-                  <span
-                    className="w-2 h-2 rounded-sm bg-primary mt-2 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <div className="flex flex-col">
-                    <span className="font-label text-label-md text-on-surface">
-                      Patients &amp; Caregivers
-                    </span>
-                    <span className="font-body text-body-sm text-secondary-text-on-bg">
-                      Discover reported stock by blood group and PIN code, then
-                      track request status.
-                    </span>
-                  </div>
-                </li>
-                <li className="py-gutter-sm flex items-start gap-gutter-sm">
-                  <span
-                    className="w-2 h-2 rounded-sm bg-primary mt-2 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <div className="flex flex-col">
-                    <span className="font-label text-label-md text-on-surface">
-                      Voluntary Blood Donors
-                    </span>
-                    <span className="font-body text-body-sm text-secondary-text-on-bg">
-                      Set outreach availability without exposing personal
-                      contact until you respond.
-                    </span>
-                  </div>
-                </li>
-              </ul>
+          {/* HEARTBEAT / EKG DIVIDER */}
+          <div className="relative max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg pb-8 pt-2 flex items-center gap-4">
+            <div className="flex-1 h-px bg-[#C8102E]/30" aria-hidden="true" />
+            <div className="flex items-center gap-3 shrink-0">
+              <svg
+                viewBox="0 0 120 24"
+                fill="none"
+                className="w-20 sm:w-28 h-5 text-[#C8102E]"
+                aria-hidden="true"
+              >
+                <path
+                  d="M0 13h32l6-9 7 18 6-12 4 3h65"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span className="font-label text-[11px] sm:text-label-sm tracking-[0.22em] text-neutral-300 uppercase">
+                TOGETHER, WE CAN SAVE MORE LIVES
+              </span>
+            </div>
+            <div className="flex-1 h-px bg-[#C8102E]/30" aria-hidden="true" />
+          </div>
+        </section>
+
+        {/* CAPABILITIES STRIP */}
+        <section
+          aria-label="Core platform capabilities"
+          className="bg-[#111111] border-b border-neutral-800"
+        >
+          <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-neutral-800">
+              {CAPABILITIES.map((cap) => (
+                <Link
+                  key={cap.title}
+                  href={cap.href}
+                  className="py-4 px-3 lg:px-4 flex items-center gap-2.5 text-neutral-300 hover:text-white hover:bg-[#161616] transition-colors"
+                >
+                  <CapabilityIcon name={cap.icon} />
+                  <span className="font-label text-[11px] tracking-[0.14em] uppercase leading-snug">
+                    {cap.title}
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* BLOOD DISCOVERY SEARCH SECTION */}
+        {/* DARK BLOOD INVENTORY SEARCH SECTION */}
         <section
           id="blood-discovery"
           aria-labelledby="discovery-heading"
-          className="max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg"
+          className="max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-12 lg:py-16 flex flex-col gap-gutter-lg"
         >
           <div className="flex flex-wrap items-end justify-between gap-gutter-md">
             <div className="flex flex-col gap-gutter-xs max-w-2xl">
+              <span className="font-label text-label-sm tracking-[0.18em] text-[#C8102E] uppercase">
+                Verified Network Lookup
+              </span>
               <h2
                 id="discovery-heading"
-                className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
+                className="font-headline text-headline-lg-mobile lg:text-headline-lg text-white"
               >
                 Search Hospital Blood Inventory
               </h2>
-              <p className="font-body text-body-md text-secondary-text-on-bg">
+              <p className="font-body text-body-md text-neutral-400">
                 Displayed inventory is hospital-reported and time-stamped.
                 Actual unit allocation and cross-matching require direct
                 confirmation by blood-bank staff.
               </p>
             </div>
-            <Badge variant="warning">DEMO DATA PREVIEW</Badge>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#111111] border border-[#C8102E]/40 font-label text-label-sm text-amber-300 uppercase tracking-wider">
+              DEMO DATA PREVIEW
+            </span>
           </div>
 
-          <div className="bg-surface border border-outline rounded p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg">
+          <div className="bg-[#111111] border border-[#C8102E]/25 rounded-sm p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg">
             <form
               onSubmit={handleSearchSubmit}
               className="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end"
             >
               <label className="md:col-span-2 flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-md text-on-surface">
+                <span className="font-label text-label-md text-neutral-200">
                   Blood group
                 </span>
                 <select
                   value={bloodGroup}
                   onChange={(e) => setBloodGroup(e.target.value)}
-                  className="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-headline text-title-md border border-outline-strong rounded-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-gutter-md py-gutter-sm bg-[#080808] text-white font-headline text-title-md border border-neutral-700 rounded-sm focus:border-[#C8102E] focus:outline-none focus:ring-1 focus:ring-[#C8102E]"
                 >
                   {BLOOD_GROUPS.map((group) => (
                     <option key={group} value={group}>
@@ -261,13 +359,13 @@ export default function HomePage() {
               </label>
 
               <label className="md:col-span-4 flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-md text-on-surface">
+                <span className="font-label text-label-md text-neutral-200">
                   Blood component
                 </span>
                 <select
                   value={component}
                   onChange={(e) => setComponent(e.target.value)}
-                  className="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-gutter-md py-gutter-sm bg-[#080808] text-white font-body text-body-md border border-neutral-700 rounded-sm focus:border-[#C8102E] focus:outline-none focus:ring-1 focus:ring-[#C8102E]"
                 >
                   {BLOOD_COMPONENTS.map((comp) => (
                     <option key={comp.value} value={comp.value}>
@@ -278,7 +376,7 @@ export default function HomePage() {
               </label>
 
               <label className="md:col-span-4 flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-md text-on-surface">
+                <span className="font-label text-label-md text-neutral-200">
                   City or PIN code
                 </span>
                 <input
@@ -286,75 +384,78 @@ export default function HomePage() {
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="e.g. Bengaluru or 560001"
-                  className="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-md border border-outline-strong rounded-sm placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full px-gutter-md py-gutter-sm bg-[#080808] text-white font-body text-body-md border border-neutral-700 rounded-sm placeholder:text-neutral-500 focus:border-[#C8102E] focus:outline-none focus:ring-1 focus:ring-[#C8102E]"
                 />
               </label>
 
               <div className="md:col-span-2">
-                <Button type="submit" variant="primary" size="md" fullWidth>
+                <button
+                  type="submit"
+                  className="w-full inline-flex items-center justify-center gap-2 px-gutter-md py-gutter-sm bg-[#C8102E] hover:bg-[#a60d25] text-white font-label text-label-lg rounded-sm border border-[#C8102E] transition-colors cursor-pointer"
+                >
                   <SearchIcon className="w-4 h-4" />
                   <span>Search Stock</span>
-                </Button>
+                </button>
               </div>
             </form>
 
             {/* Sample Demonstration Ledger Preview */}
-            <div className="border border-outline rounded-sm overflow-x-auto">
+            <div className="border border-neutral-800 rounded-sm overflow-x-auto bg-[#080808]">
               <table className="w-full text-left border-collapse">
-                <thead className="bg-surface-container-low border-b border-outline">
+                <thead className="bg-[#111111] border-b border-neutral-800">
                   <tr>
                     <th
                       scope="col"
-                      className="px-gutter-md py-gutter-sm text-secondary-text-on-bg whitespace-nowrap font-label text-label-md uppercase"
+                      className="px-gutter-md py-gutter-sm text-neutral-400 whitespace-nowrap font-label text-label-md uppercase"
                     >
                       Hospital (DEMO DATA)
                     </th>
                     <th
                       scope="col"
-                      className="px-gutter-md py-gutter-sm text-secondary-text-on-bg whitespace-nowrap font-label text-label-md uppercase"
+                      className="px-gutter-md py-gutter-sm text-neutral-400 whitespace-nowrap font-label text-label-md uppercase"
                     >
                       Location
                     </th>
                     <th
                       scope="col"
-                      className="px-gutter-md py-gutter-sm text-secondary-text-on-bg whitespace-nowrap font-label text-label-md uppercase"
+                      className="px-gutter-md py-gutter-sm text-neutral-400 whitespace-nowrap font-label text-label-md uppercase"
                     >
                       Reported Stock
                     </th>
                     <th
                       scope="col"
-                      className="px-gutter-md py-gutter-sm text-secondary-text-on-bg whitespace-nowrap font-label text-label-md uppercase"
+                      className="px-gutter-md py-gutter-sm text-neutral-400 whitespace-nowrap font-label text-label-md uppercase"
                     >
                       Last Timestamp
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-outline">
+                <tbody className="divide-y divide-neutral-800">
                   <tr>
-                    <td className="px-gutter-md py-gutter-sm font-headline text-title-md text-on-surface">
+                    <td className="px-gutter-md py-gutter-sm font-headline text-title-md text-white">
                       St. Martha&apos;s Blood Bank
                     </td>
-                    <td className="px-gutter-md py-gutter-sm font-body text-body-sm text-secondary-text">
+                    <td className="px-gutter-md py-gutter-sm font-body text-body-sm text-neutral-400">
                       Bengaluru • 560001
                     </td>
-                    <td className="px-gutter-md py-gutter-sm font-mono text-mono-md text-primary tabular-nums">
+                    <td className="px-gutter-md py-gutter-sm font-mono text-mono-md text-[#C8102E] tabular-nums">
                       {bloodGroup} {selectedComponentShort} • 4 units
                     </td>
-                    <td className="px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums">
+                    <td className="px-gutter-md py-gutter-sm font-mono text-mono-sm text-neutral-400 tabular-nums">
                       02 Dec, 14:15 IST
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-gutter-md py-gutter-sm font-headline text-title-md text-on-surface">
+                    <td className="px-gutter-md py-gutter-sm font-headline text-title-md text-white">
                       Victoria Hospital Blood Centre
                     </td>
-                    <td className="px-gutter-md py-gutter-sm font-body text-body-sm text-secondary-text">
+                    <td className="px-gutter-md py-gutter-sm font-body text-body-sm text-neutral-400">
                       Bengaluru • 560002
                     </td>
-                    <td className="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums">
+                    <td className="px-gutter-md py-gutter-sm font-mono text-mono-md text-neutral-200 tabular-nums">
                       {bloodGroup} {selectedComponentShort} • 9 units
                     </td>
-                    <td className="px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary-text tabular-nums">
+                    <td className="px-gutter-md py-gutter-sm font-mono text-mono-sm text-neutral-400 tabular-nums">
                       02 Dec, 13:50 IST
                     </td>
                   </tr>
@@ -367,28 +468,28 @@ export default function HomePage() {
         {/* HOW BLOODLINK WORKS */}
         <section
           aria-labelledby="how-heading"
-          className="bg-surface border-y border-outline"
+          className="bg-[#111111] border-y border-neutral-800"
         >
           <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
             <h2
               id="how-heading"
-              className="font-headline text-headline-md text-on-surface"
+              className="font-headline text-headline-md text-white"
             >
               How BLOODLINK Works
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-outline rounded divide-y sm:divide-y-0 sm:divide-x divide-outline">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-neutral-800 rounded-sm divide-y sm:divide-y-0 sm:divide-x divide-neutral-800 bg-[#080808]">
               {HOW_IT_WORKS_STEPS.map((item) => (
                 <div
                   key={item.step}
                   className="p-gutter-lg flex flex-col gap-gutter-xs"
                 >
-                  <span className="font-mono text-mono-sm text-primary">
+                  <span className="font-mono text-mono-sm text-[#C8102E]">
                     {item.step}
                   </span>
-                  <h3 className="font-headline text-title-md text-on-surface">
+                  <h3 className="font-headline text-title-md text-white">
                     {item.title}
                   </h3>
-                  <p className="font-body text-body-sm text-secondary-text">
+                  <p className="font-body text-body-sm text-neutral-400">
                     {item.description}
                   </p>
                 </div>
@@ -401,16 +502,16 @@ export default function HomePage() {
         <section className="max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
           <div
             id="for-donors"
-            className="bg-surface border border-outline rounded p-gutter-lg flex flex-col justify-between gap-gutter-lg"
+            className="bg-[#111111] border border-neutral-800 rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg"
           >
             <div className="flex flex-col gap-gutter-sm">
-              <span className="font-label text-label-sm text-primary uppercase">
+              <span className="font-label text-label-sm text-[#C8102E] uppercase tracking-wider">
                 For Voluntary Donors
               </span>
-              <h2 className="font-headline text-headline-md text-on-surface">
+              <h2 className="font-headline text-headline-md text-white">
                 Coordinate outreach without exposing your phone number
               </h2>
-              <p className="font-body text-body-md text-secondary-text">
+              <p className="font-body text-body-md text-neutral-400">
                 Register your blood group, city, and availability preference.
                 Hospitals send anonymized outreach requests—your contact details
                 are shared only if you choose to express interest. Medical
@@ -421,7 +522,7 @@ export default function HomePage() {
             <div>
               <Link
                 href="/register/donor"
-                className="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-surface text-on-surface border border-outline-strong rounded-sm hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap"
+                className="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-[#080808] text-white border border-neutral-700 rounded-sm hover:border-[#C8102E] font-label text-label-lg whitespace-nowrap transition-colors"
               >
                 Register as a Donor
               </Link>
@@ -430,16 +531,16 @@ export default function HomePage() {
 
           <div
             id="for-hospitals"
-            className="bg-surface border border-outline rounded p-gutter-lg flex flex-col justify-between gap-gutter-lg"
+            className="bg-[#111111] border border-[#C8102E]/30 rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg"
           >
             <div className="flex flex-col gap-gutter-sm">
-              <span className="font-label text-label-sm text-primary uppercase">
+              <span className="font-label text-label-sm text-[#C8102E] uppercase tracking-wider">
                 For Hospitals &amp; Blood Banks
               </span>
-              <h2 className="font-headline text-headline-md text-on-surface">
+              <h2 className="font-headline text-headline-md text-white">
                 Operational inventory, expiry tracking, and request control
               </h2>
-              <p className="font-body text-body-md text-secondary-text">
+              <p className="font-body text-body-md text-neutral-400">
                 Manage available, reserved, and expired units across components
                 in a structured ledger. Process incoming patient requests with
                 privacy-masked contact controls and audit trails. Staff access
@@ -449,7 +550,7 @@ export default function HomePage() {
             <div>
               <Link
                 href="/staff/login"
-                className="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-primary text-on-primary border border-primary rounded-sm hover:bg-primary-dark font-label text-label-lg whitespace-nowrap"
+                className="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-[#C8102E] text-white border border-[#C8102E] rounded-sm hover:bg-[#a60d25] font-label text-label-lg whitespace-nowrap transition-colors"
               >
                 Hospital Staff Login
               </Link>
@@ -461,16 +562,16 @@ export default function HomePage() {
         <section
           id="trust-safety"
           aria-labelledby="trust-heading"
-          className="bg-surface border-t border-outline"
+          className="bg-[#111111] border-t border-neutral-800"
         >
           <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
             <div className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-sm text-secondary-text uppercase">
+              <span className="font-label text-label-sm text-neutral-400 uppercase tracking-wider">
                 Clinical Governance
               </span>
               <h2
                 id="trust-heading"
-                className="font-headline text-headline-md text-on-surface"
+                className="font-headline text-headline-md text-white"
               >
                 Trust &amp; Safety Standards
               </h2>
@@ -482,13 +583,13 @@ export default function HomePage() {
                   key={item.title}
                   className={[
                     "flex flex-col gap-gutter-xs border-t-2 pt-gutter-md",
-                    item.accent ? "border-primary" : "border-outline-strong",
+                    item.accent ? "border-[#C8102E]" : "border-neutral-700",
                   ].join(" ")}
                 >
-                  <h3 className="font-headline text-title-md text-on-surface">
+                  <h3 className="font-headline text-title-md text-white">
                     {item.title}
                   </h3>
-                  <p className="font-body text-body-sm text-secondary-text">
+                  <p className="font-body text-body-sm text-neutral-400">
                     {item.description}
                   </p>
                 </div>
