@@ -183,6 +183,18 @@ export function ShortageAssessmentDetail({
             {item.historical_confidence} ({item.observed_history_days} days)
           </Badge>
         </div>
+        <div className="flex flex-wrap items-center gap-3 text-label-sm font-mono text-secondary-text-on-bg">
+          <span>
+            Last Snapshot: {item.last_snapshot_date ?? "None recorded"}
+          </span>
+          <span>•</span>
+          <span>
+            Sufficiency:{" "}
+            {item.historical_confidence === "INSUFFICIENT_HISTORY"
+              ? `Insufficient (${item.observed_history_days}/14 days)`
+              : `Sufficient (${item.observed_history_days} days)`}
+          </span>
+        </div>
         <p className="font-body text-body-sm text-secondary-text">
           Historical confidence reflects the quantity of valid historical daily
           snapshot observations, not certainty that a shortage will or will not
@@ -230,6 +242,68 @@ export function ShortageAssessmentDetail({
           </div>
         )}
       </div>
+
+      {/* Historical Trend Chart (connected to backend InventoryDailySnapshot points) */}
+      {item.history_points && item.history_points.length > 0 ? (
+        <div className="border border-outline rounded-sm p-3 flex flex-col gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-label text-label-sm text-secondary-text-on-bg uppercase">
+              Historical Available Stock Trend ({item.history_points.length} snapshots)
+            </span>
+            <span className="font-mono text-mono-sm text-secondary-text">
+              {item.history_points[0].snapshot_date} →{" "}
+              {item.history_points[item.history_points.length - 1].snapshot_date}
+            </span>
+          </div>
+          {(() => {
+            const pts = item.history_points!;
+            const maxVal = Math.max(1, ...pts.map((p) => p.available_units));
+            const width = 360;
+            const height = 84;
+            const stepX = pts.length > 1 ? width / (pts.length - 1) : width / 2;
+            const polyline = pts
+              .map((p, idx) => {
+                const x = pts.length > 1 ? idx * stepX : width / 2;
+                const y = height - 8 - ((p.available_units / maxVal) * (height - 18));
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+              })
+              .join(" ");
+            return (
+              <div className="w-full overflow-hidden">
+                <svg
+                  viewBox={`0 0 ${width} ${height}`}
+                  className="w-full h-24 bg-surface-container-low rounded-sm border border-outline"
+                  role="img"
+                  aria-label={`Historical available units trend for ${item.blood_group}`}
+                >
+                  <polyline
+                    fill="none"
+                    stroke="#c62828"
+                    strokeWidth="2.5"
+                    strokeLinejoin="round"
+                    strokeLinecap="round"
+                    points={polyline}
+                  />
+                  {pts.map((p, idx) => {
+                    const x = pts.length > 1 ? idx * stepX : width / 2;
+                    const y = height - 8 - ((p.available_units / maxVal) * (height - 18));
+                    return (
+                      <circle key={p.snapshot_date} cx={x} cy={y} r="3" fill="#c62828">
+                        <title>{`${p.snapshot_date}: ${p.available_units} avail, ${p.fulfilled_units_day} fulfilled`}</title>
+                      </circle>
+                    );
+                  })}
+                </svg>
+                <div className="flex justify-between font-mono text-mono-sm text-secondary-text mt-1">
+                  <span>Start: {pts[0].available_units} u</span>
+                  <span>Peak: {maxVal} u</span>
+                  <span>Latest: {pts[pts.length - 1].available_units} u</span>
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+      ) : null}
 
       {/* Deterministic Reasons */}
       {item.reasons.length > 0 ? (

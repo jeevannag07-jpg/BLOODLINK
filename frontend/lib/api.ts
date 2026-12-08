@@ -28,6 +28,7 @@ export interface HospitalPublicResponse {
   city: string;
   state: string;
   pincode: string;
+  is_demo?: boolean;
   phone: string;
   email: string;
   is_verified: boolean;
@@ -376,6 +377,15 @@ export interface ShortageRiskParams {
   include_demo?: boolean;
 }
 
+export interface ShortageHistoryPoint {
+  snapshot_date: string;
+  available_units: number;
+  reserved_units: number;
+  expiring_72h_units: number;
+  fulfilled_units_day: number;
+  expired_units_day: number;
+}
+
 export interface ShortageRiskItem {
   hospital_id: number;
   hospital_name: string;
@@ -400,6 +410,8 @@ export interface ShortageRiskItem {
   avg_daily_burn_30d: number | null;
   days_of_supply: number | null;
   observed_history_days: number;
+  last_snapshot_date?: string | null;
+  history_points?: ShortageHistoryPoint[];
   risk_level: ShortageRiskLevel | string;
   shortage_type: ShortageType | string;
   historical_confidence: HistoricalConfidence | string;
@@ -541,6 +553,7 @@ export interface HospitalResponse {
   city: string;
   state: string;
   pincode: string;
+  is_demo?: boolean;
   phone: string;
   email: string;
   verification_status: "PENDING" | "VERIFIED" | "REJECTED" | string;

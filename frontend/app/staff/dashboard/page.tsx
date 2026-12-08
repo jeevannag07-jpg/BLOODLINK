@@ -268,6 +268,13 @@ function StaffDashboardContent() {
         />
       ) : (
         <>
+          {hospital.is_demo ? (
+            <AlertBanner variant="warning" title="Demo Environment:">
+              DEMO ENVIRONMENT — ALL HOSPITALS AND BLOOD INVENTORY RECORDS ARE
+              SIMULATED. NOT FOR REAL-WORLD MEDICAL DECISIONS.
+            </AlertBanner>
+          ) : null}
+
           {/* Clinical Safeguard */}
           <AlertBanner variant="info" title="Clinical Authority:">
             Hospital staff manually confirm stock availability and perform

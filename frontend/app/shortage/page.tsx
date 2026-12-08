@@ -321,7 +321,7 @@ function ShortageIntelligenceContent() {
         {data && data.demo_count > 0 ? (
           <AlertBanner
             variant="warning"
-            title="Simulated Demonstration Data Included"
+            title="DEMO ANALYTICS — HISTORICAL DATA IS SIMULATED FOR PROJECT DEMONSTRATION."
           >
             {data.demo_count} assessment(s) belong to fictional demonstration
             facilities marked SIMULATED / DEMO. Operational and demonstration

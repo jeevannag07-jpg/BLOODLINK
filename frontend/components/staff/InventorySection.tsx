@@ -109,6 +109,10 @@ export function InventorySection({
 }: InventorySectionProps) {
   const [groupFilter, setGroupFilter] = useState<string>("ALL");
   const [componentFilter, setComponentFilter] = useState<string>("ALL");
+  const [expiryFilter, setExpiryFilter] = useState<string>("ALL");
+  const [availabilityFilter, setAvailabilityFilter] = useState<string>("ALL");
+  const [sortBy, setSortBy] = useState<string>("FEFO");
+  const [nowMs] = useState<number>(() => Date.now());
   const [actionError, setActionError] = useState<string | null>(null);
   const [actionSuccess, setActionSuccess] = useState<string | null>(null);
 
@@ -159,13 +163,46 @@ export function InventorySection({
   }, [batches]);
 
   const filteredBatches = useMemo(() => {
-    return batches.filter((b) => {
+    const list = batches.filter((b) => {
       if (groupFilter !== "ALL" && b.blood_group !== groupFilter) return false;
       if (componentFilter !== "ALL" && b.component !== componentFilter)
         return false;
+
+      const daysLeft = (new Date(b.expires_at).getTime() - nowMs) / (24 * 60 * 60 * 1000);
+      if (expiryFilter === "EXPIRING_7D" && (b.is_expired || daysLeft < 0 || daysLeft > 7))
+        return false;
+      if (expiryFilter === "EXPIRING_8_15D" && (b.is_expired || daysLeft <= 7 || daysLeft > 15))
+        return false;
+      if (expiryFilter === "EXPIRING_16_25D" && (b.is_expired || daysLeft <= 15 || daysLeft > 25))
+        return false;
+      if (expiryFilter === "OVER_25D" && (b.is_expired || daysLeft <= 25))
+        return false;
+      if (expiryFilter === "EXPIRED" && !b.is_expired) return false;
+
+      if (availabilityFilter === "AVAILABLE" && (b.is_expired || b.available_units <= 0))
+        return false;
+      if (availabilityFilter === "LOW_STOCK" && (b.is_expired || b.available_units <= 0 || b.available_units > 3))
+        return false;
+      if (availabilityFilter === "UNAVAILABLE" && (!b.is_expired && b.available_units > 0))
+        return false;
+
       return true;
     });
-  }, [batches, groupFilter, componentFilter]);
+
+    return [...list].sort((a, b) => {
+      if (sortBy === "HIGHEST_QTY") {
+        return b.available_units - a.available_units;
+      }
+      if (sortBy === "LOWEST_QTY") {
+        return a.available_units - b.available_units;
+      }
+      if (sortBy === "BLOOD_GROUP") {
+        return a.blood_group.localeCompare(b.blood_group) || (new Date(a.expires_at).getTime() - new Date(b.expires_at).getTime());
+      }
+      // Default FEFO: earliest expiry first
+      return new Date(a.expires_at).getTime() - new Date(b.expires_at).getTime();
+    });
+  }, [batches, groupFilter, componentFilter, expiryFilter, availabilityFilter, sortBy, nowMs]);
 
   async function handleAddSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -504,6 +541,50 @@ export function InventorySection({
                   {c.label}
                 </option>
               ))}
+            </select>
+
+            <select
+              value={expiryFilter}
+              onChange={(e) => {
+                const val = e.target.value;
+                setExpiryFilter(val);
+                if (val === "EXPIRED" && !includeExpired) {
+                  onIncludeExpiredChange(true);
+                }
+              }}
+              aria-label="Filter by expiry status"
+              className="px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-sm border border-outline-strong rounded-sm"
+            >
+              <option value="ALL">All Expiry Windows</option>
+              <option value="EXPIRING_7D">Expiring ≤ 7 days</option>
+              <option value="EXPIRING_8_15D">Expiring 8–15 days</option>
+              <option value="EXPIRING_16_25D">Expiring 16–25 days</option>
+              <option value="OVER_25D">Over 25 days left</option>
+              <option value="EXPIRED">Expired</option>
+            </select>
+
+            <select
+              value={availabilityFilter}
+              onChange={(e) => setAvailabilityFilter(e.target.value)}
+              aria-label="Filter by availability status"
+              className="px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-sm border border-outline-strong rounded-sm"
+            >
+              <option value="ALL">All Availability</option>
+              <option value="AVAILABLE">Available (&gt; 0 units)</option>
+              <option value="LOW_STOCK">Low Stock (1–3 units)</option>
+              <option value="UNAVAILABLE">Exhausted / Expired</option>
+            </select>
+
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              aria-label="Sort inventory batches"
+              className="px-gutter-md py-gutter-sm bg-surface text-on-surface font-body text-body-sm border border-outline-strong rounded-sm"
+            >
+              <option value="FEFO">Sort: Earliest Expiry (FEFO)</option>
+              <option value="HIGHEST_QTY">Sort: Highest Quantity</option>
+              <option value="LOWEST_QTY">Sort: Lowest Quantity</option>
+              <option value="BLOOD_GROUP">Sort: Blood Group</option>
             </select>
 
             <label className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm bg-surface border border-outline-strong rounded-sm cursor-pointer">

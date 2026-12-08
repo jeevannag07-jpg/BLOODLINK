@@ -1,6 +1,6 @@
 """Deterministic Shortage Risk Intelligence Pydantic schemas."""
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import List, Optional
 
 from pydantic import BaseModel, Field
@@ -11,6 +11,15 @@ SHORTAGE_DISCLAIMER = (
     "inventory, near-term expiry schedules, open blood requests, and historical "
     "daily snapshots where available. It is not an ML probability forecast."
 )
+
+
+class ShortageHistoryPoint(BaseModel):
+    snapshot_date: date
+    available_units: int
+    reserved_units: int
+    expiring_72h_units: int
+    fulfilled_units_day: int
+    expired_units_day: int
 
 
 class ShortageRiskItem(BaseModel):
@@ -41,6 +50,8 @@ class ShortageRiskItem(BaseModel):
     avg_daily_burn_30d: Optional[float] = None
     days_of_supply: Optional[float] = None
     observed_history_days: int = 0
+    last_snapshot_date: Optional[date] = None
+    history_points: List[ShortageHistoryPoint] = Field(default_factory=list)
 
     risk_level: str
     shortage_type: str

@@ -23,7 +23,11 @@ from app.core.constants import (
 from app.models.blood_request import BloodRequest, BloodRequestReservation
 from app.models.hospital import Hospital
 from app.models.inventory import BloodInventory, InventoryDailySnapshot, ensure_utc
-from app.schemas.shortage import ShortageRiskItem, ShortageRiskResponse
+from app.schemas.shortage import (
+    ShortageHistoryPoint,
+    ShortageRiskItem,
+    ShortageRiskResponse,
+)
 
 
 @dataclass(frozen=True)
@@ -245,9 +249,21 @@ def evaluate_shortage_risk(
         open_req_count = demand["count"]
 
         # Historical burn-rate baseline
-        snaps = snaps_by_key.get(key, [])
+        snaps = sorted(snaps_by_key.get(key, []), key=lambda s: s.snapshot_date)
         distinct_days = len({s.snapshot_date for s in snaps})
         hist_confidence = _classify_historical_confidence(distinct_days, rules)
+        last_snapshot_date = snaps[-1].snapshot_date if snaps else None
+        history_points = [
+            ShortageHistoryPoint(
+                snapshot_date=s.snapshot_date,
+                available_units=s.available_units,
+                reserved_units=s.reserved_units,
+                expiring_72h_units=s.expiring_72h_units,
+                fulfilled_units_day=s.fulfilled_units_day,
+                expired_units_day=s.expired_units_day,
+            )
+            for s in snaps
+        ]
 
         avg_burn_7d: Optional[float] = None
         avg_burn_30d: Optional[float] = None
@@ -371,6 +387,8 @@ def evaluate_shortage_risk(
                 avg_daily_burn_30d=avg_burn_30d,
                 days_of_supply=days_of_supply,
                 observed_history_days=distinct_days,
+                last_snapshot_date=last_snapshot_date,
+                history_points=history_points,
                 risk_level=risk_level,
                 shortage_type=shortage_type,
                 historical_confidence=hist_confidence,

@@ -1,60 +1,60 @@
 @import "tailwindcss";
 
 :root {
-  /* Stitch Canonical Color Tokens */
-  --color-primary: #c62828;
+  /* Dark Cinematic Bloodlink Color Tokens */
+  --color-primary: #c8102e;
   --color-on-primary: #ffffff;
-  --color-primary-dark: #991b1b;
+  --color-primary-dark: #a60d25;
   --color-on-primary-dark: #ffffff;
-  --color-primary-container: #ffedea;
-  --color-on-primary-container: #410003;
+  --color-primary-container: #2e0a12;
+  --color-on-primary-container: #ffd6dc;
 
-  --color-background: #f8f8f6;
-  --color-on-background: #171717;
-  --color-surface: #ffffff;
-  --color-on-surface: #171717;
-  --color-surface-container-low: #fafaf8;
-  --color-on-surface-container-low: #171717;
-  --color-surface-container: #f2f0f0;
-  --color-on-surface-container: #171717;
+  --color-background: #080808;
+  --color-on-background: #ffffff;
+  --color-surface: #111111;
+  --color-on-surface: #ffffff;
+  --color-surface-container-low: #161616;
+  --color-on-surface-container-low: #f5f5f5;
+  --color-surface-container: #1b1b1b;
+  --color-on-surface-container: #f5f5f5;
 
-  --color-secondary-text: #737373;
-  --color-secondary-text-on-bg: #595959;
-  --color-outline: #e5e5e5;
-  --color-outline-strong: #c7c6c6;
+  --color-secondary-text: #a3a3a3;
+  --color-secondary-text-on-bg: #d4d4d4;
+  --color-outline: #262626;
+  --color-outline-strong: #404040;
 
-  --color-success: #166534;
+  --color-success: #16a34a;
   --color-on-success: #ffffff;
-  --color-success-container: #dcfce7;
-  --color-on-success-container: #14532d;
+  --color-success-container: #0d2818;
+  --color-on-success-container: #86efac;
 
-  --color-warning: #b45309;
+  --color-warning: #d97706;
   --color-on-warning: #ffffff;
-  --color-warning-container: #fef3c7;
-  --color-on-warning-container: #78350f;
+  --color-warning-container: #2d1b06;
+  --color-on-warning-container: #fcd34d;
 
-  --color-error: #991b1b;
+  --color-error: #c8102e;
   --color-on-error: #ffffff;
-  --color-error-container: #fee2e2;
-  --color-on-error-container: #7f1d1d;
+  --color-error-container: #2e0a12;
+  --color-on-error-container: #fca5a5;
 
   /* Backward-compatible aliases for existing Phase 1/2 pages */
-  --color-crimson: #c62828;
-  --color-crimson-hover: #991b1b;
-  --color-crimson-subtle: #ffedea;
-  --color-crimson-border: #e5e5e5;
+  --color-crimson: #c8102e;
+  --color-crimson-hover: #a60d25;
+  --color-crimson-subtle: #2e0a12;
+  --color-crimson-border: rgba(200, 16, 46, 0.35);
 
-  --color-canvas: #f8f8f6;
-  --color-surface-muted: #f2f0f0;
+  --color-canvas: #080808;
+  --color-surface-muted: #161616;
 
-  --color-ink: #171717;
-  --color-ink-muted: #595959;
-  --color-ink-subtle: #737373;
+  --color-ink: #ffffff;
+  --color-ink-muted: #d4d4d4;
+  --color-ink-subtle: #a3a3a3;
 
-  --color-border: #e5e5e5;
-  --color-border-strong: #c7c6c6;
+  --color-border: #262626;
+  --color-border-strong: #404040;
 
-  --color-footer: #171717;
+  --color-footer: #080808;
   --color-footer-muted: #a3a3a3;
 }
 
@@ -224,6 +224,7 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
@@ -234,7 +235,7 @@ body {
 }
 
 dialog::backdrop {
-  background-color: rgba(23, 23, 23, 0.45);
+  background-color: rgba(0, 0, 0, 0.72);
 }
 
 :focus-visible {
