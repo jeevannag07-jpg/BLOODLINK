@@ -24,6 +24,7 @@ class ConfidenceAssessment(BaseModel):
 
 class BloodSearchResult(BaseModel):
     hospital_id: int
+    stock_id: Optional[str] = None
     hospital_name: str
     city: str
     state: str
@@ -34,6 +35,7 @@ class BloodSearchResult(BaseModel):
     blood_group: str
     component: str
     available_units: int
+    stock_level: str = "ADEQUATE"
     last_inventory_update: Optional[datetime] = None
     availability_status: str
     distance_km: Optional[float] = None

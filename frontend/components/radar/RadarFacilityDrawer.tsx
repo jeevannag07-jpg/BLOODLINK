@@ -129,7 +129,16 @@ export function RadarFacilityDrawer({
               <Badge variant="error">Unverified</Badge>
             )}
             {selectedResult.is_demo ? (
-              <Badge variant="warning">DEMO DATA</Badge>
+              <Badge variant="warning">SIMULATED DEMO DATA</Badge>
+            ) : null}
+            {selectedResult.available_units <= 0 ? (
+              <Badge variant="neutral" dot>
+                Temporarily Unavailable
+              </Badge>
+            ) : selectedResult.availability_status === "LOW_STOCK" ? (
+              <Badge variant="warning" dot>
+                Limited Stock
+              </Badge>
             ) : null}
           </div>
           <p className="font-body text-body-sm text-secondary-text">
@@ -138,6 +147,7 @@ export function RadarFacilityDrawer({
               : ""}
             {selectedResult.city}, {selectedResult.state} • PIN{" "}
             {selectedResult.pincode}
+            {selectedResult.stock_id ? ` • ID ${selectedResult.stock_id}` : ""}
           </p>
           {loadingDetail ? (
             <span className="font-body text-body-sm text-secondary-text">
@@ -282,11 +292,20 @@ export function RadarFacilityDrawer({
         </label>
 
         <div className="flex flex-col items-end gap-1">
-          <Button variant="primary" size="md" onClick={handleRequestBlood}>
-            Request Blood
+          <Button
+            variant="primary"
+            size="md"
+            disabled={selectedResult.available_units <= 0}
+            onClick={handleRequestBlood}
+          >
+            {selectedResult.available_units <= 0
+              ? "Temporarily Unavailable"
+              : "Request Blood"}
           </Button>
           <span className="font-body text-body-sm text-secondary-text">
-            Redirects to the authenticated patient request workflow (`/request`).
+            {selectedResult.available_units <= 0
+              ? "0 units currently unreserved at this facility."
+              : "Redirects to the authenticated patient request workflow (`/request`)."}
           </span>
         </div>
       </div>

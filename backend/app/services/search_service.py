@@ -7,7 +7,7 @@ import re
 from typing import Optional
 
 from fastapi import HTTPException, status
-from sqlalchemy import func
+from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
 from app.core.constants import ConfidenceLevel, HospitalVerificationStatus
@@ -182,6 +182,16 @@ def _location_proximity_score(
     return 0, None
 
 
+def _compute_stock_level(available_units: int) -> str:
+    if available_units <= 0:
+        return "UNAVAILABLE"
+    if available_units <= 3:
+        return "LOW"
+    if available_units <= 9:
+        return "MODERATE"
+    return "ADEQUATE"
+
+
 def search_available_blood(
     db: Session,
     *,
@@ -196,6 +206,7 @@ def search_available_blood(
     radius_km: Optional[float] = None,
     skip: int = 0,
     limit: int = 50,
+    radar_mode: bool = False,
 ) -> BloodSearchResponse:
     """Discover, evaluate confidence, and rank verified hospitals by blood availability."""
     now = datetime.now(timezone.utc)
@@ -211,6 +222,23 @@ def search_available_blood(
             BloodInventory.expires_at > now,
         )
     )
+
+    if radar_mode:
+        has_radar_demo = (
+            db.query(Hospital.id)
+            .filter(Hospital.registration_number.like("DEMO-RADAR-%"))
+            .first()
+            is not None
+        )
+        if has_radar_demo:
+            query = query.filter(
+                or_(
+                    Hospital.is_demo.is_(False),
+                    Hospital.registration_number.like("DEMO-RADAR-%"),
+                )
+            )
+    else:
+        query = query.filter(~Hospital.registration_number.like("DEMO-RADAR-%"))
 
     if blood_group:
         query = query.filter(BloodInventory.blood_group == blood_group)
@@ -234,10 +262,12 @@ def search_available_blood(
         )
         audit_counts = {inv_id: int(cnt) for inv_id, cnt in audit_rows}
 
+    allow_unavailable_radar = bool(radar_mode and min_units <= 1 and include_partial)
+
     grouped: dict[tuple[int, str, str], dict] = defaultdict(dict)
     for inv, hosp in rows:
         available = inv.compute_available_units(now)
-        if available <= 0:
+        if available <= 0 and not allow_unavailable_radar:
             continue
         key = (hosp.id, inv.blood_group, inv.component)
         inv_updated = ensure_utc(inv.updated_at) if inv.updated_at else now
@@ -262,6 +292,8 @@ def search_available_blood(
     for entry in grouped.values():
         avail = entry["available_units"]
         fulfills_qty = avail >= min_units
+        if avail <= 0 and not allow_unavailable_radar:
+            continue
         if not fulfills_qty and not include_partial:
             continue
 
@@ -274,12 +306,21 @@ def search_available_blood(
             now=now,
         )
 
-        if not fulfills_qty:
+        if avail <= 0:
+            availability_status = "TEMPORARILY_UNAVAILABLE"
+        elif not fulfills_qty:
             availability_status = "PARTIAL_STOCK"
         elif avail <= 3:
             availability_status = "LOW_STOCK"
         else:
             availability_status = "AVAILABLE"
+
+        stock_level = _compute_stock_level(avail)
+        primary_batch = min(entry["batches"], key=lambda b: b.id)
+        if hosp.registration_number.startswith("DEMO-RADAR-"):
+            stock_id = hosp.registration_number
+        else:
+            stock_id = f"STK-{primary_batch.id:04d}"
 
         prox_score, prox_reason = _location_proximity_score(hosp, city, pincode)
         dist_km: Optional[float] = None
@@ -298,7 +339,11 @@ def search_available_blood(
                 continue
 
         rec_reasons: list[str] = ["Verified active hospital blood bank."]
-        if fulfills_qty:
+        if avail <= 0:
+            rec_reasons.append(
+                "Temporarily unavailable: 0 unreserved units currently available."
+            )
+        elif fulfills_qty:
             rec_reasons.append(
                 f"Meets requested quantity ({avail} unit(s) available vs {min_units} requested)."
             )
@@ -326,6 +371,7 @@ def search_available_blood(
 
         sort_key = (
             0 if is_verified_hosp else 1,
+            0 if avail > 0 else 1,
             0 if fulfills_qty else 1,
             _FRESHNESS_RANK.get(assessment.freshness_status, 3),
             _CONFIDENCE_RANK.get(assessment.confidence_level, 3),
@@ -337,6 +383,7 @@ def search_available_blood(
 
         result = BloodSearchResult(
             hospital_id=hosp.id,
+            stock_id=stock_id,
             hospital_name=hosp.name,
             city=hosp.city,
             state=hosp.state,
@@ -347,6 +394,7 @@ def search_available_blood(
             blood_group=entry["blood_group"],
             component=entry["component"],
             available_units=avail,
+            stock_level=stock_level,
             last_inventory_update=entry["last_inventory_update"],
             availability_status=availability_status,
             distance_km=dist_km,

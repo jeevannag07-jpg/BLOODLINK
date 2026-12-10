@@ -44,7 +44,8 @@ def search_blood(
     user_lon: Optional[float] = Query(default=None, ge=-180.0, le=180.0),
     radius_km: Optional[float] = Query(default=None, gt=0.0, le=500.0),
     skip: int = Query(default=0, ge=0),
-    limit: int = Query(default=20, ge=1, le=100),
+    limit: int = Query(default=20, ge=1, le=250),
+    radar_mode: bool = Query(default=False),
     db: Session = Depends(get_db),
 ):
     if (user_lat is None) != (user_lon is None):
@@ -70,4 +71,5 @@ def search_blood(
         radius_km=radius_km,
         skip=skip,
         limit=limit,
+        radar_mode=radar_mode,
     )

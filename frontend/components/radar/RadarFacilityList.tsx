@@ -75,15 +75,20 @@ export function RadarFacilityList({
                   <span className="font-headline text-title-sm text-on-surface">
                     #{item.rank_position} {item.hospital_name}
                   </span>
-                  {item.is_demo ? <Badge variant="warning">DEMO DATA</Badge> : null}
+                  {item.is_demo ? <Badge variant="warning">SIMULATED DEMO DATA</Badge> : null}
                 </div>
                 <span className="font-body text-body-sm text-secondary-text">
                   {item.city}, {item.state} • PIN {item.pincode}
+                  {item.stock_id ? ` • ${item.stock_id}` : ""}
                 </span>
               </div>
 
               <div className="text-right shrink-0">
-                <div className="font-headline text-title-md text-primary tabular-nums">
+                <div
+                  className={`font-headline text-title-md tabular-nums ${
+                    item.available_units <= 0 ? "text-secondary-text" : "text-primary"
+                  }`}
+                >
                   {item.available_units}{" "}
                   <span className="font-body text-body-sm text-secondary-text">
                     {item.available_units === 1 ? "unit" : "units"}
@@ -96,6 +101,15 @@ export function RadarFacilityList({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
+              {item.available_units <= 0 ? (
+                <Badge variant="neutral" dot>
+                  Temporarily Unavailable
+                </Badge>
+              ) : item.availability_status === "LOW_STOCK" ? (
+                <Badge variant="warning" dot>
+                  Limited Stock
+                </Badge>
+              ) : null}
               <Badge variant={confidenceBadgeVariant(item.confidence_level)} dot>
                 {item.confidence_level}
               </Badge>

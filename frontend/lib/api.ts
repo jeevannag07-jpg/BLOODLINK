@@ -100,6 +100,7 @@ export interface BloodSearchParams {
   radius_km?: number;
   skip?: number;
   limit?: number;
+  radar_mode?: boolean;
 }
 
 export interface LocationResolveResponse {
@@ -116,6 +117,7 @@ export interface LocationResolveResponse {
 
 export interface BloodSearchResult {
   hospital_id: number;
+  stock_id?: string | null;
   hospital_name: string;
   city: string;
   state: string;
@@ -126,6 +128,7 @@ export interface BloodSearchResult {
   blood_group: string;
   component: string;
   available_units: number;
+  stock_level?: string;
   last_inventory_update: string | null;
   availability_status: string;
   distance_km: number | null;
@@ -657,6 +660,8 @@ export async function searchBloodInventory(
   }
   if (params.skip !== undefined) query.set("skip", String(params.skip));
   if (params.limit !== undefined) query.set("limit", String(params.limit));
+
+  if (params.radar_mode) query.set("radar_mode", "true");
 
   const qs = query.toString();
   return apiRequest<BloodSearchResponse>(`/search/blood${qs ? `?${qs}` : ""}`, {

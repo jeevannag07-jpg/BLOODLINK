@@ -92,7 +92,8 @@ export function BloodRadarClient() {
         user_lat: activeParams.origin?.lat,
         user_lon: activeParams.origin?.lon,
         radius_km: activeParams.origin ? activeParams.radiusKm : undefined,
-        limit: 100,
+        limit: 200,
+        radar_mode: true,
       },
       controller.signal
     )
@@ -313,6 +314,14 @@ export function BloodRadarClient() {
       {data?.disclaimer ? (
         <AlertBanner variant="info" title="Prototype & Clinical Disclaimer">
           {data.disclaimer}
+        </AlertBanner>
+      ) : null}
+
+      {results.some((r) => r.is_demo) ? (
+        <AlertBanner variant="warning" title="SIMULATED DEMO DATA">
+          Simulated blood-bank facilities and stock counts are displayed for
+          demonstration only and do not represent verified real-world blood
+          availability.
         </AlertBanner>
       ) : null}
 

@@ -282,7 +282,10 @@ export function RadarMap({
 
     for (const markerInfo of mappableMarkers) {
       const isSelected = markerInfo.hospitalId === selectedHospitalId;
-      const palette = confidenceColor(markerInfo.primaryResult.confidence_level);
+      const isUnavailable = markerInfo.totalUnits <= 0;
+      const palette = isUnavailable
+        ? { bg: "#475569", border: "#334155", text: "#ffffff" }
+        : confidenceColor(markerInfo.primaryResult.confidence_level);
 
       const el = document.createElement("button");
       el.type = "button";
@@ -387,6 +390,14 @@ export function RadarMap({
         <span className="inline-flex items-center gap-1.5 text-on-surface">
           <span className="w-2.5 h-2.5 rounded-full bg-error" aria-hidden="true" />
           Low
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-on-surface">
+          <span
+            className="w-2.5 h-2.5 rounded-full"
+            style={{ backgroundColor: "#475569" }}
+            aria-hidden="true"
+          />
+          Unavailable (0u)
         </span>
         {origin ? (
           <span className="inline-flex items-center gap-1.5 text-on-surface border-l border-outline pl-3">

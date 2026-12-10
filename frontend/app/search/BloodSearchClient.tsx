@@ -96,7 +96,13 @@ function parseLocationFilter(rawLocation: string): {
   return { city: cleaned };
 }
 
-function AvailabilityBadge({ status }: { status: string }) {
+function AvailabilityBadge({
+  status,
+  stockLevel,
+}: {
+  status: string;
+  stockLevel?: string;
+}) {
   if (status === "PARTIAL_STOCK") {
     return (
       <Badge variant="warning" dot>
@@ -104,10 +110,23 @@ function AvailabilityBadge({ status }: { status: string }) {
       </Badge>
     );
   }
-  const isLow = status === "LOW_STOCK";
+  if (status === "LOW_STOCK" || stockLevel === "LOW") {
+    return (
+      <Badge variant="warning" dot>
+        Low Stock
+      </Badge>
+    );
+  }
+  if (stockLevel === "MODERATE") {
+    return (
+      <Badge variant="neutral" dot>
+        Moderate Stock
+      </Badge>
+    );
+  }
   return (
-    <Badge variant={isLow ? "warning" : "success"} dot>
-      {isLow ? "Low Stock" : "Available"}
+    <Badge variant="success" dot>
+      Adequate Stock
     </Badge>
   );
 }
@@ -162,6 +181,7 @@ export function BloodSearchClient() {
   const [sortBy, setSortBy] = useState<
     "recommended" | "updated" | "units" | "name"
   >("recommended");
+  const [pageSkip, setPageSkip] = useState<number>(0);
 
   const [activeQuery, setActiveQuery] = useState<{
     bloodGroup: string;
@@ -217,8 +237,8 @@ export function BloodSearchClient() {
         include_partial: activeQuery.includePartial,
         user_lat: coords?.lat,
         user_lon: coords?.lon,
-        skip: activeQuery.skip,
-        limit: PAGE_SIZE,
+        skip: 0,
+        limit: 100,
       },
       controller.signal
     )
@@ -249,11 +269,21 @@ export function BloodSearchClient() {
   const filteredResults = useMemo(() => {
     const raw = data?.results ?? [];
     const filtered = raw.filter((item) => {
-      if (availabilityFilter === "AVAILABLE") {
-        return item.availability_status !== "LOW_STOCK";
+      const level =
+        item.stock_level ??
+        (item.available_units <= 3
+          ? "LOW"
+          : item.available_units <= 9
+          ? "MODERATE"
+          : "ADEQUATE");
+      if (availabilityFilter === "ADEQUATE") {
+        return level === "ADEQUATE" && item.availability_status !== "PARTIAL_STOCK";
+      }
+      if (availabilityFilter === "MODERATE") {
+        return level === "MODERATE" && item.availability_status !== "PARTIAL_STOCK";
       }
       if (availabilityFilter === "LOW_STOCK") {
-        return item.availability_status === "LOW_STOCK";
+        return item.availability_status === "LOW_STOCK" || level === "LOW";
       }
       return true;
     });
@@ -278,14 +308,19 @@ export function BloodSearchClient() {
     });
   }, [data, availabilityFilter, sortBy]);
 
+  const paginatedResults = useMemo(
+    () => filteredResults.slice(pageSkip, pageSkip + PAGE_SIZE),
+    [filteredResults, pageSkip]
+  );
+
   const selectedResult = useMemo(() => {
-    if (filteredResults.length === 0) return null;
+    if (paginatedResults.length === 0) return null;
     if (selectedRowKey) {
-      const match = filteredResults.find((r) => getRowId(r) === selectedRowKey);
+      const match = paginatedResults.find((r) => getRowId(r) === selectedRowKey);
       if (match) return match;
     }
-    return filteredResults[0];
-  }, [filteredResults, selectedRowKey]);
+    return paginatedResults[0];
+  }, [paginatedResults, selectedRowKey]);
 
   const hospitalBreakdown = useMemo(() => {
     if (!selectedResult || !data?.results) return [];
@@ -305,6 +340,7 @@ export function BloodSearchClient() {
   }) {
     setLoading(true);
     setErrorMessage(null);
+    setPageSkip(next.skip);
     setActiveQuery((prev) => ({
       ...next,
       refPoint: next.refPoint !== undefined ? next.refPoint : prev.refPoint,
@@ -334,6 +370,7 @@ export function BloodSearchClient() {
     setRefPoint("");
     setAvailabilityFilter("ALL");
     setSortBy("recommended");
+    setPageSkip(0);
     setSelectedRowKey(null);
     runQuery({
       bloodGroup: "",
@@ -381,8 +418,8 @@ export function BloodSearchClient() {
     router.push(`/request?${params.toString()}`);
   }
 
-  const total = data?.total ?? 0;
-  const skip = activeQuery.skip;
+  const total = filteredResults.length;
+  const skip = pageSkip;
   const hasNext = skip + PAGE_SIZE < total;
   const hasPrev = skip > 0;
 
@@ -396,10 +433,11 @@ export function BloodSearchClient() {
             <span className="font-headline text-title-md text-on-surface">
               {item.hospital_name}
             </span>
-            {item.is_demo ? <Badge variant="warning">DEMO DATA</Badge> : null}
+            {item.is_demo ? <Badge variant="warning">SIMULATED DEMO DATA</Badge> : null}
           </div>
           <span className="font-label text-label-sm text-success">
             {item.is_demo ? "Simulated Demo Facility" : "Verified Blood Bank"}
+            {item.stock_id ? ` • ${item.stock_id}` : ""}
           </span>
         </div>
       ),
@@ -454,7 +492,10 @@ export function BloodSearchClient() {
       className: "whitespace-nowrap",
       render: (item) => (
         <div className="flex flex-col gap-1 items-start">
-          <AvailabilityBadge status={item.availability_status} />
+          <AvailabilityBadge
+            status={item.availability_status}
+            stockLevel={item.stock_level}
+          />
           <Badge variant={confidenceBadgeVariant(item.confidence_level)}>
             {item.confidence_level}
           </Badge>
@@ -598,13 +639,17 @@ export function BloodSearchClient() {
             </label>
             <select
               value={availabilityFilter}
-              onChange={(e) => setAvailabilityFilter(e.target.value)}
+              onChange={(e) => {
+                setAvailabilityFilter(e.target.value);
+                setPageSkip(0);
+              }}
               aria-label="Filter by availability"
               className="px-gutter-sm py-1 bg-surface-container-low text-on-surface font-body text-body-sm border border-outline rounded-sm"
             >
-              <option value="ALL">All Statuses</option>
-              <option value="AVAILABLE">Available Only</option>
-              <option value="LOW_STOCK">Low Stock</option>
+              <option value="ALL">All Stock Levels</option>
+              <option value="ADEQUATE">Adequate Stock (10+ units)</option>
+              <option value="MODERATE">Moderate Stock (4–9 units)</option>
+              <option value="LOW_STOCK">Low Stock (1–3 units)</option>
             </select>
             <label className="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 bg-surface-container-low border border-outline rounded-sm cursor-pointer">
               <input
@@ -669,15 +714,16 @@ export function BloodSearchClient() {
             </span>
             <select
               value={sortBy}
-              onChange={(e) =>
+              onChange={(e) => {
                 setSortBy(
                   e.target.value as
                     | "recommended"
                     | "updated"
                     | "units"
                     | "name"
-                )
-              }
+                );
+                setPageSkip(0);
+              }}
               aria-label="Sort results"
               className="px-gutter-sm py-1 bg-surface-container-low text-on-surface font-body text-body-sm border border-outline rounded-sm"
             >
@@ -723,7 +769,7 @@ export function BloodSearchClient() {
           <div className="xl:col-span-8 flex flex-col gap-gutter-md">
             <DataTable
               columns={columns}
-              rows={filteredResults}
+              rows={paginatedResults}
               getRowKey={getRowId}
               onRowClick={(item) => setSelectedRowKey(getRowId(item))}
               isRowSelected={(item) =>
@@ -733,8 +779,8 @@ export function BloodSearchClient() {
               headerBar={
                 <div className="flex items-center justify-between gap-gutter-md">
                   <span className="font-label text-label-md text-on-surface">
-                    Showing {filteredResults.length} of {total} verified{" "}
-                    {total === 1 ? "entry" : "entries"}
+                    Showing {paginatedResults.length} of {total} eligible{" "}
+                    {total === 1 ? "record" : "records"}
                   </span>
                   <span className="font-mono text-mono-sm text-secondary-text-on-bg tabular-nums">
                     {activeQuery.location || "All Locations"}
@@ -764,7 +810,10 @@ export function BloodSearchClient() {
                           {item.city}, {item.state} • PIN {item.pincode}
                         </p>
                       </div>
-                      <AvailabilityBadge status={item.availability_status} />
+                      <AvailabilityBadge
+                        status={item.availability_status}
+                        stockLevel={item.stock_level}
+                      />
                     </div>
                     <div className="flex items-center justify-between pt-gutter-xs">
                       <span className="font-mono text-mono-md text-primary tabular-nums">
@@ -795,16 +844,7 @@ export function BloodSearchClient() {
                   variant="secondary"
                   size="sm"
                   disabled={!hasPrev}
-                  onClick={() =>
-                    runQuery({
-                      bloodGroup: activeQuery.bloodGroup,
-                      location: activeQuery.location,
-                      component: activeQuery.component,
-                      minUnits: activeQuery.minUnits,
-                      includePartial: activeQuery.includePartial,
-                      skip: Math.max(0, skip - PAGE_SIZE),
-                    })
-                  }
+                  onClick={() => setPageSkip(Math.max(0, skip - PAGE_SIZE))}
                 >
                   Previous
                 </Button>
@@ -816,16 +856,7 @@ export function BloodSearchClient() {
                   variant="secondary"
                   size="sm"
                   disabled={!hasNext}
-                  onClick={() =>
-                    runQuery({
-                      bloodGroup: activeQuery.bloodGroup,
-                      location: activeQuery.location,
-                      component: activeQuery.component,
-                      minUnits: activeQuery.minUnits,
-                      includePartial: activeQuery.includePartial,
-                      skip: skip + PAGE_SIZE,
-                    })
-                  }
+                  onClick={() => setPageSkip(skip + PAGE_SIZE)}
                 >
                   Next
                 </Button>
