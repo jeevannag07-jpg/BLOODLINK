@@ -1,9 +1,11 @@
 """Donor profile, availability, donation verification, and outreach routes."""
 
-from typing import Union
+from typing import Optional, Union
 
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
+
+from app.core.constants import BloodGroup, DonationStatus
 
 from app.core.dependencies import (
     get_current_user,
@@ -172,6 +174,59 @@ def send_donor_outreach(
         db, staff_user=current_user, donor_id=donor_id, data=data
     )
     return MessageResponse(message="Donor outreach notification queued")
+
+
+@router.get(
+    "/hospital/directory",
+    response_model=PaginatedResponse[DonorStaffResponse],
+    summary="List registered donors for verified hospital staff (privacy-scoped)",
+)
+def list_donors_for_hospital_staff(
+    blood_group: Optional[BloodGroup] = Query(default=None),
+    city: Optional[str] = Query(default=None, max_length=100),
+    available_only: bool = Query(default=False),
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=25, ge=1, le=100),
+    current_user: User = Depends(require_verified_hospital_staff),
+    db: Session = Depends(get_db),
+):
+    items, total = donor_service.list_donors_for_staff(
+        db,
+        staff_user=current_user,
+        blood_group=blood_group.value if blood_group else None,
+        city=city,
+        available_only=available_only,
+        skip=skip,
+        limit=limit,
+    )
+    return PaginatedResponse(items=items, total=total, skip=skip, limit=limit)
+
+
+@router.get(
+    "/donations/hospital/me",
+    response_model=PaginatedResponse[DonationResponse],
+    summary="List donation records belonging strictly to the staff's hospital",
+)
+def list_my_hospital_donations(
+    status_filter: Optional[DonationStatus] = Query(default=None, alias="status"),
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=25, ge=1, le=100),
+    current_user: User = Depends(require_verified_hospital_staff),
+    db: Session = Depends(get_db),
+):
+    items, total = donor_service.list_hospital_donations(
+        db,
+        staff_user=current_user,
+        status_filter=status_filter.value if status_filter else None,
+        skip=skip,
+        limit=limit,
+    )
+    return PaginatedResponse(
+        items=[DonationResponse.model_validate(x) for x in items],
+        total=total,
+        skip=skip,
+        limit=limit,
+    )
 
 
 @router.get(

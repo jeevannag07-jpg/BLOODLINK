@@ -174,6 +174,28 @@ def evaluate_shortage_risk(
         if is_urgent:
             demand_by_key[key]["urgent"] += remaining
 
+    # Recent 7-day demand (all non-cancelled/non-rejected requests created in last 7 days)
+    recent_cutoff_dt = evaluated_at - timedelta(days=7)
+    recent_req_rows = db.query(BloodRequest).filter(
+        BloodRequest.hospital_id.in_(hosp_ids),
+        BloodRequest.created_at >= recent_cutoff_dt,
+        BloodRequest.status.in_(
+            (
+                RequestStatus.PENDING.value,
+                RequestStatus.UNDER_REVIEW.value,
+                RequestStatus.CONFIRMED.value,
+                RequestStatus.FULFILLED.value,
+            )
+        ),
+    )
+    if blood_group:
+        recent_req_rows = recent_req_rows.filter(BloodRequest.blood_group == blood_group)
+    if component:
+        recent_req_rows = recent_req_rows.filter(BloodRequest.component == component)
+    recent_demand_by_key: dict[tuple[int, str, str], int] = defaultdict(int)
+    for r in recent_req_rows.all():
+        recent_demand_by_key[(r.hospital_id, r.blood_group, r.component)] += r.units_requested
+
     # 3. Load historical snapshots over trailing 90d (strictly isolated by is_demo per hospital)
     snap_rows = (
         db.query(InventoryDailySnapshot)
@@ -220,6 +242,7 @@ def evaluate_shortage_risk(
         batches = inv_by_key.get(key, [])
         available_units = 0
         reserved_units = 0
+        expired_units = 0
         exp_24h = 0
         exp_72h = 0
         exp_7d = 0
@@ -228,6 +251,10 @@ def evaluate_shortage_risk(
             avail = batch.compute_available_units(evaluated_at)
             available_units += avail
             reserved_units += max(0, batch.units_reserved)
+            batch_expired = max(0, batch.units_expired)
+            if batch.is_batch_expired(evaluated_at):
+                batch_expired += max(0, batch.units_total - batch.units_reserved - batch.units_expired)
+            expired_units += batch_expired
             if avail > 0:
                 hours_left = (
                     ensure_utc(batch.expires_at) - evaluated_at
@@ -243,6 +270,7 @@ def evaluate_shortage_risk(
         outstanding_demand = demand["outstanding"]
         urgent_demand = demand["urgent"]
         open_req_count = demand["count"]
+        recent_demand_units = recent_demand_by_key.get(key, 0)
 
         # Historical burn-rate baseline
         snaps = snaps_by_key.get(key, [])
@@ -361,6 +389,8 @@ def evaluate_shortage_risk(
                 component=comp,
                 available_units=available_units,
                 reserved_units=reserved_units,
+                expired_units=expired_units,
+                recent_demand_units=recent_demand_units,
                 outstanding_demand_units=outstanding_demand,
                 urgent_demand_units=urgent_demand,
                 open_request_count=open_req_count,

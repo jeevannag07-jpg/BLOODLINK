@@ -219,6 +219,77 @@ def list_my_donations(
     return items, total
 
 
+def list_donors_for_staff(
+    db: Session,
+    *,
+    staff_user: User,
+    blood_group: Optional[str] = None,
+    city: Optional[str] = None,
+    available_only: bool = False,
+    skip: int = 0,
+    limit: int = 50,
+) -> tuple[list[DonorStaffResponse], int]:
+    """List registered donors for verified hospital staff with privacy masking."""
+    query = (
+        db.query(DonorProfile, User)
+        .join(User, DonorProfile.user_id == User.id)
+        .filter(User.is_active.is_(True))
+    )
+    if blood_group:
+        query = query.filter(DonorProfile.blood_group == blood_group)
+    if city:
+        query = query.filter(DonorProfile.city.ilike(f"%{city.strip()}%"))
+    if available_only:
+        query = query.filter(DonorProfile.is_available.is_(True))
+
+    total = query.count()
+    rows = (
+        query.order_by(DonorProfile.is_available.desc(), DonorProfile.id.desc())
+        .offset(skip)
+        .limit(limit)
+        .all()
+    )
+    items = [
+        DonorStaffResponse(
+            id=profile.id,
+            blood_group=profile.blood_group,
+            city=profile.city,
+            state=profile.state,
+            is_available=profile.is_available,
+            medically_eligible=profile.medically_eligible,
+            full_name=user_account.full_name if profile.is_available else None,
+            phone=user_account.phone if profile.is_available else None,
+            last_donation_date=profile.last_donation_date,
+        )
+        for profile, user_account in rows
+    ]
+    return items, total
+
+
+def list_hospital_donations(
+    db: Session,
+    *,
+    staff_user: User,
+    status_filter: Optional[str] = None,
+    skip: int = 0,
+    limit: int = 50,
+) -> tuple[list[DonationRecord], int]:
+    """List donation records belonging strictly to the staff user's hospital."""
+    query = db.query(DonationRecord).filter(
+        DonationRecord.hospital_id == staff_user.hospital_id
+    )
+    if status_filter:
+        query = query.filter(DonationRecord.status == status_filter)
+    total = query.count()
+    items = (
+        query.order_by(DonationRecord.donation_date.desc(), DonationRecord.id.desc())
+        .offset(skip)
+        .limit(limit)
+        .all()
+    )
+    return items, total
+
+
 def record_and_verify_donation(
     db: Session,
     *,
@@ -242,6 +313,28 @@ def record_and_verify_donation(
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Donation date cannot be in the future",
+        )
+
+    day_start = donation_dt.replace(hour=0, minute=0, second=0, microsecond=0)
+    day_end = day_start + timedelta(days=1)
+    duplicate_donation = (
+        db.query(DonationRecord)
+        .filter(
+            DonationRecord.donor_id == donor.id,
+            DonationRecord.hospital_id == staff_user.hospital_id,
+            DonationRecord.blood_group == data.blood_group.value,
+            DonationRecord.component == data.component.value,
+            DonationRecord.units_donated == data.units_donated,
+            DonationRecord.donation_date >= day_start,
+            DonationRecord.donation_date < day_end,
+            DonationRecord.status != DonationStatus.REJECTED.value,
+        )
+        .first()
+    )
+    if duplicate_donation is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="A matching donation record already exists for this donor on this date",
         )
 
     record = DonationRecord(

@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { AlertBanner, Badge, Button, Modal } from "@/components";
 import {
   ApiClientError,
   getDonorById,
+  listHospitalDonations,
+  listHospitalDonors,
   recordVerifiedDonation,
   sendDonorOutreach,
   updateDonorEligibility,
@@ -93,6 +95,42 @@ export function DonorOperationsSection({
   const [opSuccess, setOpSuccess] = useState<string | null>(null);
   const [opError, setOpError] = useState<string | null>(null);
 
+  const [donorDirectory, setDonorDirectory] = useState<DonorStaffResponse[]>([]);
+  const [hospitalDonations, setHospitalDonations] = useState<DonationResponse[]>([]);
+  const [directoryGroupFilter, setDirectoryGroupFilter] = useState<string>("");
+  const [directoryLoading, setDirectoryLoading] = useState<boolean>(true);
+  const [donorReloadTick, setDonorReloadTick] = useState<number>(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    Promise.all([
+      listHospitalDonors(
+        token,
+        {
+          blood_group: directoryGroupFilter
+            ? (directoryGroupFilter as BloodGroup)
+            : undefined,
+          limit: 25,
+        },
+        controller.signal
+      ),
+      listHospitalDonations(token, { limit: 25 }, controller.signal),
+    ])
+      .then(([donorsRes, donationsRes]) => {
+        setDonorDirectory(donorsRes.items);
+        setHospitalDonations(donationsRes.items);
+      })
+      .catch(() => {
+        // Non-blocking: manual lookup/verify forms remain usable
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setDirectoryLoading(false);
+        }
+      });
+    return () => controller.abort();
+  }, [token, directoryGroupFilter, donorReloadTick]);
+
   async function handleRecordDonation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setDonError(null);
@@ -118,6 +156,7 @@ export function DonorOperationsSection({
         notes: donNotes.trim() || undefined,
       });
       setLastDonation(created);
+      setDonorReloadTick((t) => t + 1);
       onCloseDonationModal();
     } catch (err: unknown) {
       setDonError(
@@ -148,6 +187,7 @@ export function DonorOperationsSection({
       });
       setVerifySuccess(`Donation DON-${updated.id} marked ${updated.status}.`);
       setLastDonation(updated);
+      setDonorReloadTick((t) => t + 1);
     } catch (err: unknown) {
       setVerifyError(
         err instanceof ApiClientError
@@ -247,8 +287,168 @@ export function DonorOperationsSection({
     <section
       id="donors"
       aria-labelledby="donor-ops-heading"
-      className="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start"
+      className="flex flex-col gap-gutter-lg"
     >
+      {/* Live Registered Donors & Hospital Donations Directory */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+        <div className="xl:col-span-6 bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 className="font-headline text-headline-sm text-on-surface">
+                Registered Donors Directory
+              </h2>
+              <p className="font-body text-body-sm text-secondary-text">
+                Privacy-scoped donor list. Contact details appear only when the
+                donor opted in as available.
+              </p>
+            </div>
+            <select
+              value={directoryGroupFilter}
+              onChange={(e) => {
+                setDirectoryLoading(true);
+                setDirectoryGroupFilter(e.target.value);
+              }}
+              aria-label="Filter donor directory by blood group"
+              className="px-gutter-sm py-1 bg-surface-container-low text-on-surface border border-outline rounded-sm font-body text-body-sm"
+            >
+              <option value="">All Groups</option>
+              {BLOOD_GROUPS.map((g) => (
+                <option key={g} value={g}>
+                  {g}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {directoryLoading ? (
+            <p className="font-body text-body-sm text-secondary-text">
+              Loading donor directory...
+            </p>
+          ) : donorDirectory.length === 0 ? (
+            <p className="font-body text-body-sm text-secondary-text">
+              No registered donors match the current filter.
+            </p>
+          ) : (
+            <div className="overflow-x-auto border border-outline rounded-sm max-h-64 overflow-y-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-surface-container-low border-b border-outline font-label text-label-sm text-secondary-text uppercase">
+                    <th className="py-2 px-3">ID</th>
+                    <th className="py-2 px-3">Group</th>
+                    <th className="py-2 px-3">City</th>
+                    <th className="py-2 px-3">Status</th>
+                    <th className="py-2 px-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline font-body text-body-sm">
+                  {donorDirectory.map((d) => (
+                    <tr key={d.id}>
+                      <td className="py-2 px-3 font-mono tabular-nums">
+                        D-{d.id}
+                      </td>
+                      <td className="py-2 px-3 font-medium text-primary">
+                        {d.blood_group}
+                      </td>
+                      <td className="py-2 px-3">{d.city}</td>
+                      <td className="py-2 px-3">
+                        <Badge
+                          variant={d.medically_eligible ? "success" : "warning"}
+                        >
+                          {d.medically_eligible ? "Eligible" : "Unverified"}
+                        </Badge>
+                      </td>
+                      <td className="py-2 px-3 text-right">
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => {
+                            setLookupId(String(d.id));
+                            setDonDonorId(String(d.id));
+                            setDonorInfo(d);
+                          }}
+                        >
+                          Select
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+
+        <div className="xl:col-span-6 bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h2 className="font-headline text-headline-sm text-on-surface">
+              Hospital Donation Records
+            </h2>
+            <p className="font-body text-body-sm text-secondary-text">
+              Donations recorded for your hospital. Verified donations can be
+              linked to inventory batches for traceability.
+            </p>
+          </div>
+
+          {hospitalDonations.length === 0 ? (
+            <p className="font-body text-body-sm text-secondary-text">
+              No donation records logged for this hospital yet.
+            </p>
+          ) : (
+            <div className="overflow-x-auto border border-outline rounded-sm max-h-64 overflow-y-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-surface-container-low border-b border-outline font-label text-label-sm text-secondary-text uppercase">
+                    <th className="py-2 px-3">Donation</th>
+                    <th className="py-2 px-3">Donor</th>
+                    <th className="py-2 px-3">Group / Comp</th>
+                    <th className="py-2 px-3">Status</th>
+                    <th className="py-2 px-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline font-body text-body-sm">
+                  {hospitalDonations.map((don) => (
+                    <tr key={don.id}>
+                      <td className="py-2 px-3 font-mono tabular-nums">
+                        DON-{don.id}
+                      </td>
+                      <td className="py-2 px-3 font-mono tabular-nums">
+                        D-{don.donor_id}
+                      </td>
+                      <td className="py-2 px-3 whitespace-nowrap">
+                        {don.blood_group} • {don.component} ({don.units_donated}u)
+                      </td>
+                      <td className="py-2 px-3">
+                        <Badge
+                          variant={
+                            don.status === "VERIFIED"
+                              ? "success"
+                              : don.status === "REJECTED"
+                              ? "error"
+                              : "warning"
+                          }
+                        >
+                          {don.status}
+                        </Badge>
+                      </td>
+                      <td className="py-2 px-3 text-right">
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => setVerifyDonationId(String(don.id))}
+                        >
+                          Review
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
       {/* Left: Privacy-Scoped Donor Lookup, Eligibility & Outreach */}
       <div className="xl:col-span-7 bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
         <div>
@@ -478,6 +678,7 @@ export function DonorOperationsSection({
             {verifySubmitting ? "Updating..." : "Update Verification"}
           </Button>
         </form>
+      </div>
       </div>
 
       {/* RECORD DONATION MODAL */}

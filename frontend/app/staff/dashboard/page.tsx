@@ -20,6 +20,7 @@ import {
   ApiClientError,
   getMyHospital,
   getMyHospitalStaff,
+  getShortageRisk,
   listHospitalRequests,
   listMyHospitalInventory,
   type BloodRequestResponse,
@@ -27,6 +28,7 @@ import {
   type HospitalStaffMemberResponse,
   type InventoryResponse,
   type RequestStatus,
+  type ShortageRiskItem,
 } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 
@@ -52,6 +54,7 @@ function StaffDashboardContent() {
   >([]);
   const [batches, setBatches] = useState<InventoryResponse[]>([]);
   const [requests, setRequests] = useState<BloodRequestResponse[]>([]);
+  const [shortageItems, setShortageItems] = useState<ShortageRiskItem[]>([]);
 
   const [includeExpired, setIncludeExpired] = useState<boolean>(true);
   const [requestStatusFilter, setRequestStatusFilter] = useState<string>("ALL");
@@ -96,11 +99,12 @@ function StaffDashboardContent() {
         if (!verified) {
           setBatches([]);
           setRequests([]);
+          setShortageItems([]);
           setErrorMessage(null);
           return;
         }
 
-        const [invData, reqData] = await Promise.all([
+        const [invData, reqData, shortageData] = await Promise.all([
           listMyHospitalInventory(
             token,
             { include_expired: includeExpired, limit: 100 },
@@ -117,10 +121,21 @@ function StaffDashboardContent() {
             },
             controller.signal
           ),
+          getShortageRisk(token, { include_demo: true }, controller.signal).catch(
+            () => ({
+              items: [] as ShortageRiskItem[],
+              total: 0,
+              operational_count: 0,
+              demo_count: 0,
+              evaluated_at: new Date().toISOString(),
+              disclaimer: "",
+            })
+          ),
         ]);
 
         setBatches(invData.items);
         setRequests(reqData.items);
+        setShortageItems(shortageData.items);
         setLoadedAt(Date.now());
         setErrorMessage(null);
       })
@@ -158,11 +173,22 @@ function StaffDashboardContent() {
     const openRequests = requests.filter(
       (r) => r.status === "PENDING" || r.status === "UNDER_REVIEW"
     ).length;
-    return { available, reserved, expiredUnits, expiring72h, openRequests };
-  }, [batches, requests, loadedAt]);
+    const highShortageCount = shortageItems.filter(
+      (s) => s.risk_level === "HIGH"
+    ).length;
+    return {
+      available,
+      reserved,
+      expiredUnits,
+      expiring72h,
+      openRequests,
+      highShortageCount,
+    };
+  }, [batches, requests, shortageItems, loadedAt]);
 
   const navItems: WorkspaceNavItem[] = [
     { label: "Overview", href: "#overview", active: true },
+    { label: "Shortage Intelligence", href: "#shortage", badgeCount: kpis.highShortageCount },
     { label: "Inventory", href: "#inventory" },
     {
       label: "Patient Requests",
@@ -170,7 +196,7 @@ function StaffDashboardContent() {
       badgeCount: kpis.openRequests,
     },
     { label: "Donor Operations", href: "#donors" },
-    { label: "Shortage Intelligence", href: "/shortage" },
+    { label: "Full Shortage View", href: "/shortage" },
     { label: "Account Security", href: "/account/security" },
   ];
 
@@ -428,6 +454,99 @@ function StaffDashboardContent() {
 
           {isHospitalVerified && token ? (
             <>
+              <section
+                id="shortage"
+                aria-labelledby="staff-shortage-heading"
+                className="bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div>
+                    <h2
+                      id="staff-shortage-heading"
+                      className="font-headline text-headline-sm text-on-surface"
+                    >
+                      Live Blood Shortage Intelligence
+                    </h2>
+                    <p className="font-body text-body-sm text-secondary-text">
+                      Deterministic risk derived directly from your hospital&apos;s
+                      current inventory, expiry exposure, and open patient requests.
+                    </p>
+                  </div>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => router.push("/shortage")}
+                  >
+                    Open Full Shortage Console
+                  </Button>
+                </div>
+
+                {shortageItems.length === 0 ? (
+                  <p className="font-body text-body-sm text-secondary-text">
+                    No active blood-group shortage assessments yet. Add inventory or
+                    receive patient requests to compute live risk.
+                  </p>
+                ) : (
+                  <div className="overflow-x-auto border border-outline rounded-sm">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="bg-surface-container-low border-b border-outline font-label text-label-sm text-secondary-text uppercase">
+                          <th className="py-2 px-3">Group / Comp</th>
+                          <th className="py-2 px-3 text-right">Available</th>
+                          <th className="py-2 px-3 text-right">Reserved</th>
+                          <th className="py-2 px-3 text-right">Expired</th>
+                          <th className="py-2 px-3 text-right">Open Demand</th>
+                          <th className="py-2 px-3">Risk Level</th>
+                          <th className="py-2 px-3">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-outline font-body text-body-sm">
+                        {shortageItems.map((item) => (
+                          <tr
+                            key={`${item.hospital_id}-${item.blood_group}-${item.component}`}
+                          >
+                            <td className="py-2 px-3 font-medium text-on-surface whitespace-nowrap">
+                              {item.blood_group} • {item.component}
+                            </td>
+                            <td className="py-2 px-3 text-right font-mono tabular-nums">
+                              {item.available_units}
+                            </td>
+                            <td className="py-2 px-3 text-right font-mono tabular-nums">
+                              {item.reserved_units}
+                            </td>
+                            <td className="py-2 px-3 text-right font-mono tabular-nums text-secondary-text">
+                              {item.expired_units ?? 0}
+                            </td>
+                            <td className="py-2 px-3 text-right font-mono tabular-nums">
+                              {item.outstanding_demand_units}
+                            </td>
+                            <td className="py-2 px-3">
+                              <Badge
+                                variant={
+                                  item.risk_level === "HIGH"
+                                    ? "error"
+                                    : item.risk_level === "MODERATE"
+                                    ? "warning"
+                                    : item.risk_level === "LOW"
+                                    ? "success"
+                                    : "neutral"
+                                }
+                                dot
+                              >
+                                {item.risk_level}
+                              </Badge>
+                            </td>
+                            <td className="py-2 px-3 text-secondary-text whitespace-nowrap">
+                              {item.shortage_type}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+
               <InventorySection
                 token={token}
                 batches={batches}

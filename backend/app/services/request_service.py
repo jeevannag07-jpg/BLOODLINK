@@ -57,6 +57,31 @@ def create_blood_request(
             detail="required_by timestamp must be in the future",
         )
 
+    duplicate_active = (
+        db.query(BloodRequest)
+        .filter(
+            BloodRequest.patient_id == patient_user.id,
+            BloodRequest.hospital_id == hospital.id,
+            BloodRequest.blood_group == data.blood_group.value,
+            BloodRequest.component == data.component.value,
+            BloodRequest.units_requested == data.units_requested,
+            BloodRequest.urgency == data.urgency.value,
+            BloodRequest.status.in_(
+                (
+                    RequestStatus.PENDING.value,
+                    RequestStatus.UNDER_REVIEW.value,
+                    RequestStatus.CONFIRMED.value,
+                )
+            ),
+        )
+        .first()
+    )
+    if duplicate_active is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="An identical active blood request already exists for this hospital",
+        )
+
     req = BloodRequest(
         patient_id=patient_user.id,
         hospital_id=hospital.id,

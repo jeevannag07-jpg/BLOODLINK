@@ -238,7 +238,10 @@ def search_available_blood(
                 )
             )
     else:
-        query = query.filter(~Hospital.registration_number.like("DEMO-RADAR-%"))
+        query = query.filter(
+            ~Hospital.registration_number.like("DEMO-RADAR-%"),
+            Hospital.registration_number != "DEMO-JURY-001",
+        )
 
     if blood_group:
         query = query.filter(BloodInventory.blood_group == blood_group)

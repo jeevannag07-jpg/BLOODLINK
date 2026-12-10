@@ -393,6 +393,8 @@ export interface ShortageRiskItem {
   component: string;
   available_units: number;
   reserved_units: number;
+  expired_units?: number;
+  recent_demand_units?: number;
   outstanding_demand_units: number;
   urgent_demand_units: number;
   open_request_count: number;
@@ -1083,6 +1085,58 @@ export async function verifyDonationRecord(
       method: "PATCH",
       token,
       body: payload,
+    }
+  );
+}
+
+export async function listHospitalDonors(
+  token: string,
+  params: {
+    blood_group?: BloodGroup;
+    city?: string;
+    available_only?: boolean;
+    skip?: number;
+    limit?: number;
+  } = {},
+  signal?: AbortSignal
+): Promise<PaginatedResponse<DonorStaffResponse>> {
+  const query = new URLSearchParams();
+  if (params.blood_group) query.set("blood_group", params.blood_group);
+  if (params.city) query.set("city", params.city);
+  if (params.available_only) query.set("available_only", "true");
+  if (params.skip !== undefined) query.set("skip", String(params.skip));
+  if (params.limit !== undefined) query.set("limit", String(params.limit));
+  const qs = query.toString();
+  return apiRequest<PaginatedResponse<DonorStaffResponse>>(
+    `/donors/hospital/directory${qs ? `?${qs}` : ""}`,
+    {
+      method: "GET",
+      token,
+      signal,
+    }
+  );
+}
+
+export async function listHospitalDonations(
+  token: string,
+  params: {
+    status?: "PENDING_VERIFICATION" | "VERIFIED" | "REJECTED";
+    skip?: number;
+    limit?: number;
+  } = {},
+  signal?: AbortSignal
+): Promise<PaginatedResponse<DonationResponse>> {
+  const query = new URLSearchParams();
+  if (params.status) query.set("status", params.status);
+  if (params.skip !== undefined) query.set("skip", String(params.skip));
+  if (params.limit !== undefined) query.set("limit", String(params.limit));
+  const qs = query.toString();
+  return apiRequest<PaginatedResponse<DonationResponse>>(
+    `/donors/donations/hospital/me${qs ? `?${qs}` : ""}`,
+    {
+      method: "GET",
+      token,
+      signal,
     }
   );
 }

@@ -29,6 +29,8 @@ class ShortageRiskItem(BaseModel):
 
     available_units: int
     reserved_units: int
+    expired_units: int = 0
+    recent_demand_units: int = 0
     outstanding_demand_units: int
     urgent_demand_units: int
     open_request_count: int
